@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="FocusFlow Study Room — ADHD & dyslexia-friendly reading with flashcards, Pomodoro timer, ambient sounds, reading ruler and focus dim mode."/>
+  <title>📚 FocusFlow – Study Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700&display=swap" rel="stylesheet"/>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#4f46e5;--pg:rgba(79,70,229,.15);
+  --green:#059669;--gg:rgba(5,150,105,.15);
+  --s:#fff;--s2:#f8fafc;--s3:#f1f5f9;--b:#e2e8f0;--bd:#cbd5e1;
+  --t:#0f172a;--t2:#475569;--t3:#94a3b8;
+  --r:10px;--rsm:6px;
+  --rf:"Lexend",sans-serif;--rs:18px;--rl:1.8;--rw:760px;--rbg:#fff;--rc:#0f172a;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:"Lexend","Segoe UI",system-ui,sans-serif;background:var(--s3);color:var(--t);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+
+/* ── TOPBAR ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:50px;background:linear-gradient(135deg,#4338ca,#7c3aed);color:#fff;flex-shrink:0;gap:10px}
+.topbar-left,.topbar-right{display:flex;align-items:center;gap:8px}
+.topbar-center{flex:1;display:flex;justify-content:center}
+.topbar-logo{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700}
+.topbar-divider{opacity:.4}.topbar-mode{opacity:.85;font-size:12px}
+.pomodoro{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);padding:5px 9px;border-radius:22px;border:1px solid rgba(255,255,255,.2)}
+.pom-mode-btn{background:transparent;border:none;color:rgba(255,255,255,.65);font-size:11px;font-family:inherit;font-weight:500;cursor:pointer;padding:3px 7px;border-radius:12px;transition:all .2s;white-space:nowrap}
+.pom-mode-btn.active,.pom-mode-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+.pom-display{padding:0 8px;border-left:1px solid rgba(255,255,255,.2);border-right:1px solid rgba(255,255,255,.2);margin:0 2px}
+#pomTime{font-size:15px;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.pom-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;transition:all .2s}
+.pom-btn:hover{background:rgba(255,255,255,.28)}
+.pom-sessions{display:flex;gap:3px;align-items:center;min-width:16px}
+.session-dot{width:7px;height:7px;border-radius:50%;background:#34d399;display:inline-block}
+.stats-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:4px 10px;border-radius:13px;font-size:11px;font-weight:500;white-space:nowrap}
+.topbar-btn{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.22);color:#fff;padding:6px 11px;border-radius:7px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .2s;white-space:nowrap}
+.topbar-btn:hover{background:rgba(255,255,255,.26)}
+.fc-count{background:#fde68a;color:#92400e;font-size:10px;font-weight:700;padding:1px 5px;border-radius:9px;min-width:17px;text-align:center}
+
+/* ── A11Y BAR ── */
+.a11y-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:6px 14px;background:var(--s);border-bottom:1px solid var(--b);flex-shrink:0}
+.a11y-label{font-size:11px;font-weight:600;color:var(--t3);white-space:nowrap}
+.a11y-select{padding:4px 22px 4px 7px;border:1.5px solid var(--b);border-radius:var(--rsm);font-family:inherit;font-size:11px;font-weight:500;color:var(--t);background:var(--s);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%2394a3b8'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 5px center;cursor:pointer}
+.a11y-select:focus{outline:none;border-color:var(--primary)}
+.a11y-control{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--t2);white-space:nowrap}
+.a11y-slider{-webkit-appearance:none;appearance:none;width:72px;height:3px;border-radius:99px;background:var(--b);outline:none;cursor:pointer}
+.a11y-slider::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--primary);border:2px solid #fff;box-shadow:0 1px 3px rgba(79,70,229,.3);cursor:pointer}
+.a11y-tints{display:flex;gap:5px;align-items:center}
+.a11y-tint{width:19px;height:19px;border-radius:50%;border:2px solid var(--b);cursor:pointer;transition:all .15s;flex-shrink:0}
+.a11y-tint.active{border-color:var(--primary);box-shadow:0 0 0 2px rgba(79,70,229,.2);transform:scale(1.15)}
+.a11y-divider{width:1px;height:22px;background:var(--b);margin:0 3px}
+.a11y-highlights{display:flex;gap:4px;align-items:center}
+.hl-btn{width:21px;height:21px;border-radius:4px;border:2px solid transparent;cursor:pointer;transition:all .15s;flex-shrink:0;font-size:10px;display:flex;align-items:center;justify-content:center}
+.hl-btn.active{border-color:var(--primary);transform:scale(1.15)}
+.hl-erase{background:#fff;border-color:var(--b);color:#ef4444;font-weight:700}
+.a11y-action-btn{padding:5px 9px;background:var(--s3);border:1.5px solid var(--b);border-radius:var(--rsm);font-family:inherit;font-size:11px;font-weight:600;color:var(--t2);cursor:pointer;white-space:nowrap;transition:all .18s}
+.a11y-action-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+/* ── MAIN LAYOUT ── */
+.main-layout{display:flex;flex:1;overflow:hidden}
+
+/* ── LANDING ── */
+.landing{flex:1;overflow-y:auto;padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.landing-hero{text-align:center}
+.landing-title{font-size:20px;font-weight:700;color:var(--t);margin-bottom:5px}
+.landing-sub{font-size:13px;color:var(--t2)}
+.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:900px}
+.upload-card{background:var(--s);border:2px solid var(--b);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;transition:all .2s}
+.upload-card:hover{border-color:var(--primary);box-shadow:0 4px 18px var(--pg);transform:translateY(-2px)}
+.upload-card--gdocs{grid-column:1}
+.upload-card--paste{grid-column:2}
+.uc-icon{font-size:34px;line-height:1}
+.uc-title{font-size:14px;font-weight:700;color:var(--t)}
+.uc-desc{font-size:11.5px;color:var(--t2);line-height:1.5}
+.uc-formats{font-size:10px;color:var(--t3);font-weight:600;letter-spacing:.3px;background:var(--s3);padding:2px 8px;border-radius:99px}
+.uc-btn{padding:9px 18px;border-radius:8px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;border:none;transition:all .2s;color:#fff}
+.uc-btn--purple{background:linear-gradient(135deg,#7c3aed,#a855f7);box-shadow:0 2px 8px rgba(124,58,237,.3)}
+.uc-btn--purple:hover{box-shadow:0 4px 14px rgba(124,58,237,.45);transform:translateY(-1px)}
+.uc-btn--blue{background:linear-gradient(135deg,#2563eb,#3b82f6);box-shadow:0 2px 8px rgba(37,99,235,.3)}
+.uc-btn--blue:hover{box-shadow:0 4px 14px rgba(37,99,235,.45);transform:translateY(-1px)}
+.uc-btn--green{background:linear-gradient(135deg,#059669,#0d9488);box-shadow:0 2px 8px var(--gg)}
+.uc-btn--green:hover{box-shadow:0 4px 14px rgba(5,150,105,.4);transform:translateY(-1px)}
+.uc-btn--teal{background:linear-gradient(135deg,#0891b2,#06b6d4);box-shadow:0 2px 8px rgba(8,145,178,.3)}
+.uc-btn--teal:hover{box-shadow:0 4px 14px rgba(8,145,178,.4);transform:translateY(-1px)}
+.uc-btn:disabled{opacity:.6;transform:none !important;cursor:not-allowed}
+.gdocs-input{width:100%;padding:8px 10px;border:1.5px solid var(--b);border-radius:7px;font-family:inherit;font-size:11.5px;outline:none;transition:border-color .2s}
+.gdocs-input:focus{border-color:#1A73E8}
+.gdocs-hint{font-size:10.5px;color:#64748b;text-align:center;line-height:1.4}
+.paste-area{width:100%;min-height:100px;padding:10px;border:1.5px solid var(--b);border-radius:8px;font-family:inherit;font-size:12.5px;line-height:1.6;resize:vertical;outline:none;transition:border-color .2s;color:var(--t)}
+.paste-area:focus{border-color:var(--primary)}
+.paste-footer{display:flex;justify-content:space-between;align-items:center;width:100%}
+.paste-count{font-size:11px;color:var(--t3)}
+
+/* ── DOC PANEL ── */
+.doc-panel{flex:1;overflow:hidden;display:flex;flex-direction:column;position:relative}
+
+/* ── READER ── */
+.reader-area{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.reader-header{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--s);border-bottom:1px solid var(--b);flex-shrink:0}
+.back-btn{background:var(--s3);border:1.5px solid var(--b);border-radius:var(--rsm);padding:5px 10px;font-family:inherit;font-size:12px;font-weight:600;color:var(--t2);cursor:pointer;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.back-btn:hover{border-color:var(--primary);color:var(--primary)}
+.reader-title{flex:1;font-size:13px;font-weight:700;color:var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.progress-wrap{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t3)}
+.progress-bar-outer{width:80px;height:5px;background:var(--b);border-radius:99px;overflow:hidden}
+.progress-bar-inner{height:100%;background:var(--primary);border-radius:99px;width:0%;transition:width .3s}
+
+/* ── FLAT READER (no white paper) ── */
+.reader-content{
+  flex:1;
+  overflow-y:auto;
+  background:var(--rbg);
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* Page wrapper — just constrains width, no shadow or box */
+.gdocs-page{
+  width:100%;
+  max-width:var(--rw);
+  background:transparent;
+  color:var(--rc);
+}
+
+/* Inner content — comfortable padding, no fake margins */
+.gdocs-inner{
+  font-family:var(--rf);
+  font-size:var(--rs);
+  line-height:var(--rl);
+  color:var(--rc);
+  padding:32px 40px 48px;
+  word-break:break-word;
+}
+
+/* ── DOCUMENT TYPOGRAPHY — Google Docs Style ── */
+.gdocs-inner .doc-heading-1{
+  font-family:var(--rf);
+  font-size:calc(var(--rs) * 1.6);
+  font-weight:700;
+  color:var(--rc);
+  line-height:1.3;
+  margin-top:0;
+  margin-bottom:12px;
+  letter-spacing:-0.3px;
+  border-bottom:2px solid #e2e8f0;
+  padding-bottom:8px;
+}
+.gdocs-inner .doc-heading-2{
+  font-family:var(--rf);
+  font-size:calc(var(--rs) * 1.35);
+  font-weight:700;
+  color:var(--rc);
+  line-height:1.3;
+  margin-top:28px;
+  margin-bottom:8px;
+  letter-spacing:-0.2px;
+}
+.gdocs-inner .doc-heading-3{
+  font-family:var(--rf);
+  font-size:calc(var(--rs) * 1.1);
+  font-weight:600;
+  color:var(--rc);
+  line-height:1.4;
+  margin-top:20px;
+  margin-bottom:6px;
+}
+.gdocs-inner .doc-para{
+  font-family:var(--rf);
+  font-size:var(--rs);
+  line-height:var(--rl);
+  color:var(--rc);
+  margin-top:0;
+  margin-bottom:11pt; /* Google Docs default paragraph spacing */
+  text-align:left;
+  -webkit-font-smoothing:antialiased;
+}
+.gdocs-inner .doc-list{
+  font-family:var(--rf);
+  font-size:var(--rs);
+  line-height:var(--rl);
+  color:var(--rc);
+  margin:0 0 11pt 0;
+  padding-left:2.5em;
+}
+.gdocs-inner .doc-list li{
+  margin-bottom:4px;
+  padding-left:4px;
+}
+.gdocs-inner .doc-list li::marker{
+  color:var(--primary);
+}
+.gdocs-inner .doc-list.numbered{
+  list-style-type:decimal;
+}
+
+/* Bold / italic inline */
+.gdocs-inner .doc-bold{ font-weight:700; }
+.gdocs-inner .doc-italic{ font-style:italic; }
+
+/* Horizontal rule divider */
+.gdocs-inner .doc-hr{
+  border:none;
+  border-top:1px solid #e2e8f0;
+  margin:24px 0;
+}
+
+/* Blank line spacer — one exact line-height of vertical space */
+.gdocs-inner .doc-spacer{
+  height:calc(var(--rl) * 1em);
+  display:block;
+}
+
+/* ── TABLE (columns from TXT / Google Docs) ── */
+.gdocs-inner .doc-table-wrap{
+  width:100%;
+  overflow-x:auto;
+  margin:0 0 16px 0;
+  border-radius:8px;
+  border:1px solid var(--b);
+}
+.gdocs-inner .doc-table{
+  width:100%;
+  border-collapse:collapse;
+  font-family:var(--rf);
+  font-size:calc(var(--rs) * 0.93);
+  line-height:var(--rl);
+  color:var(--rc);
+}
+.gdocs-inner .doc-table th{
+  background:rgba(79,70,229,0.07);
+  color:var(--t);
+  font-weight:700;
+  padding:8px 14px;
+  text-align:left;
+  border-bottom:2px solid var(--b);
+  white-space:nowrap;
+}
+.gdocs-inner .doc-table td{
+  padding:7px 14px;
+  border-bottom:1px solid var(--b);
+  vertical-align:top;
+}
+.gdocs-inner .doc-table tr:last-child td{
+  border-bottom:none;
+}
+.gdocs-inner .doc-table tr:nth-child(even) td{
+  background:rgba(0,0,0,0.018);
+}
+.gdocs-inner .doc-table tr:hover td{
+  background:rgba(79,70,229,0.04);
+}
+
+/* Numbered Q&A pair — "1.Question / -Answer" format */
+.gdocs-inner .doc-qa-pair{
+  margin:0 0 14px 0;
+  border-radius:8px;
+  overflow:hidden;
+  border:1px solid var(--b);
+}
+.gdocs-inner .doc-qa-q{
+  font-family:var(--rf);
+  font-size:var(--rs);
+  line-height:var(--rl);
+  color:var(--rc);
+  padding:10px 14px 8px;
+  background:transparent;
+}
+.gdocs-inner .doc-qa-num{
+  font-weight:700;
+  color:var(--primary);
+  margin-right:4px;
+}
+.gdocs-inner .doc-qa-a{
+  font-family:var(--rf);
+  font-size:calc(var(--rs) * 0.95);
+  line-height:var(--rl);
+  color:var(--primary);
+  font-weight:600;
+  padding:6px 14px 10px 18px;
+  background:rgba(79,70,229,0.05);
+  border-top:1px solid var(--b);
+}
+.gdocs-inner .doc-qa-a::before{
+  content:'→ ';
+  opacity:0.5;
+}
+
+/* Definition block (Term: Definition) */
+.gdocs-inner .doc-definition{
+  background:rgba(79,70,229,0.04);
+  border-left:3px solid var(--primary);
+  padding:10px 14px;
+  margin:0 0 11pt 0;
+  border-radius:0 6px 6px 0;
+  font-size:var(--rs);
+  line-height:var(--rl);
+}
+.gdocs-inner .doc-definition .def-term{
+  font-weight:700;
+  color:var(--primary);
+}
+.gdocs-inner .doc-definition .def-body{
+  color:var(--rc);
+}
+
+/* Code / pre blocks */
+.gdocs-inner .doc-code{
+  font-family:'Courier New', Courier, monospace;
+  font-size:calc(var(--rs) * 0.9);
+  background:#f1f5f9;
+  border:1px solid var(--b);
+  border-radius:4px;
+  padding:2px 5px;
+}
+.gdocs-inner .doc-pre{
+  font-family:'Courier New', Courier, monospace;
+  font-size:calc(var(--rs) * 0.85);
+  background:#f1f5f9;
+  border:1px solid var(--b);
+  border-radius:6px;
+  padding:12px 16px;
+  margin:0 0 11pt 0;
+  overflow-x:auto;
+  white-space:pre-wrap;
+}
+
+/* First paragraph after a heading has no top margin */
+.gdocs-inner .doc-heading-1 + .doc-para,
+.gdocs-inner .doc-heading-2 + .doc-para,
+.gdocs-inner .doc-heading-3 + .doc-para{ margin-top:0; }
+
+/* ── INLINE IMAGES in docs ── */
+.gdocs-inner .doc-img{
+  max-width:100%;
+  height:auto;
+  border-radius:4px;
+  display:block;
+  margin:8px 0;
+  box-shadow:0 1px 4px rgba(0,0,0,.12);
+}
+/* Images inside table cells stay inline */
+.gdocs-inner td .doc-img,
+.gdocs-inner th .doc-img{
+  display:inline-block;
+  margin:2px 0;
+  max-width:120px;
+}
+
+/* ── LINKS ── */
+.gdocs-inner .doc-link{
+  color:var(--primary);
+  text-decoration:underline;
+  text-underline-offset:2px;
+  word-break:break-all;
+}
+.gdocs-inner .doc-link:hover{
+  opacity:0.75;
+}
+
+/* ── UNDERLINE span ── */
+.gdocs-inner .doc-underline{
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+
+/* Highlight marks from user */
+.ff-hl{border-radius:2px;padding:0 1px}
+
+/* Image viewer */
+.img-toolbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--s);border-bottom:1px solid var(--b);flex-shrink:0}
+.img-nav-btn{padding:5px 10px;background:var(--s3);border:1.5px solid var(--b);border-radius:var(--rsm);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.img-nav-btn:disabled{opacity:.4;cursor:not-allowed}
+.img-counter{font-size:12px;color:var(--t2);font-weight:500}
+.img-scroll-area{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:20px;background:#e8eaed}
+#imgDisplay{max-width:100%;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.15);transition:width .2s}
+#imageViewer{display:flex;flex-direction:column;flex:1;overflow:hidden}
+
+/* Selection menu */
+.selection-menu{position:fixed;display:flex;gap:4px;background:var(--t);border-radius:8px;padding:5px 6px;box-shadow:0 4px 20px rgba(0,0,0,.25);z-index:9999}
+.sel-btn{background:transparent;border:none;color:#fff;font-size:11.5px;font-family:inherit;font-weight:600;padding:4px 7px;border-radius:5px;cursor:pointer;white-space:nowrap;transition:background .15s}
+.sel-btn:hover{background:rgba(255,255,255,.15)}
+
+/* ── FLASHCARD PANEL ── */
+.flashcard-panel{width:380px;flex-shrink:0;background:var(--s);border-left:1px solid var(--b);display:flex;flex-direction:column;overflow:hidden;transition:width .3s}
+.flashcard-panel.collapsed{width:0;overflow:hidden}
+.fc-panel-header{background:var(--s2);border-bottom:1px solid var(--b);padding:0;flex-shrink:0}
+.fc-tabs{display:flex;gap:0}
+.fc-tab{flex:1;padding:10px 4px;background:transparent;border:none;font-family:inherit;font-size:11px;font-weight:600;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.fc-tab.active{color:var(--primary);border-bottom-color:var(--primary);background:var(--s)}
+.fc-tab-panel{display:none;flex:1;overflow-y:auto;flex-direction:column}
+.fc-tab-panel.active{display:flex}
+.fc-actions-bar{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--b);flex-shrink:0}
+.fc-action-btn{flex:1;padding:7px 6px;border-radius:7px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;border:none;transition:all .18s}
+.fc-action-btn--primary{background:var(--primary);color:#fff}
+.fc-action-btn--primary:hover{background:#3730a3}
+.fc-action-btn--danger{background:#fee2e2;color:#ef4444;border:1px solid #fecaca}
+.fc-action-btn--danger:hover{background:#fecaca}
+
+/* ── STUDY MODE ── */
+.study-mode-view{display:flex;flex-direction:column;align-items:center;padding:16px 12px;gap:12px;flex:1}
+.sm-progress{font-size:11px;color:var(--t3);font-weight:600}
+.sm-card{background:var(--s);border:2px solid var(--b);border-radius:14px;padding:24px 18px;width:100%;min-height:140px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.sm-card:hover{border-color:var(--primary);box-shadow:0 4px 16px var(--pg)}
+.sm-face{font-size:15px;line-height:1.5;color:var(--t);font-weight:500}
+.sm-back-face{color:var(--t2)}
+.sm-actions{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.sm-btn{padding:9px 16px;border-radius:8px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .2s;width:100%}
+.sm-btn--flip{background:var(--primary);color:#fff}
+.sm-btn--flip:hover{background:#3730a3}
+.sm-rate{display:flex;gap:8px;width:100%}
+.sm-btn--wrong{background:#fee2e2;color:#dc2626;flex:1}
+.sm-btn--wrong:hover{background:#fecaca}
+.sm-btn--right{background:#dcfce7;color:#16a34a;flex:1}
+.sm-btn--right:hover{background:#bbf7d0}
+.sm-keys-hint{font-size:10px;color:var(--t3);text-align:center}
+.sm-exit{background:transparent;border:1px solid var(--b);border-radius:6px;padding:5px 12px;font-family:inherit;font-size:11px;color:var(--t2);cursor:pointer;transition:all .15s}
+.sm-exit:hover{border-color:var(--primary);color:var(--primary)}
+
+/* Card list */
+.fc-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px;text-align:center;gap:8px;flex:1;color:var(--t3)}
+.fc-empty-icon{font-size:36px}
+.fc-empty-title{font-size:14px;font-weight:700;color:var(--t2)}
+.fc-empty-sub{font-size:11.5px;line-height:1.5}
+.fc-list{padding:8px;display:flex;flex-direction:column;gap:6px}
+.fc-card{background:var(--s2);border:1.5px solid var(--b);border-radius:10px;padding:10px 12px;position:relative;transition:all .18s}
+.fc-card:hover{border-color:var(--bd);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.fc-card-front{font-size:12.5px;font-weight:600;color:var(--t);margin-bottom:4px}
+.fc-card-back{font-size:11.5px;color:var(--t2);line-height:1.4}
+.fc-card-meta{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.fc-tag{font-size:9.5px;font-weight:600;padding:1px 6px;border-radius:99px;background:var(--s3);color:var(--t3)}
+.fc-tag--acc{background:#dcfce7;color:#16a34a}
+.fc-del{position:absolute;top:8px;right:8px;background:transparent;border:none;color:var(--t3);font-size:12px;cursor:pointer;padding:2px 4px;border-radius:4px;line-height:1;transition:all .15s}
+.fc-del:hover{background:#fee2e2;color:#ef4444}
+
+/* ── AI / AUTO-GENERATE ── */
+.ai-gen-panel{padding:12px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ai-gen-header .ai-gen-title{font-size:13px;font-weight:700;color:var(--t);margin-bottom:4px}
+.ai-gen-header .ai-gen-sub{font-size:11px;color:var(--t2);line-height:1.5}
+.ai-source-input{width:100%;min-height:120px;padding:10px;border:1.5px solid var(--b);border-radius:8px;font-family:inherit;font-size:12px;line-height:1.6;resize:vertical;outline:none;transition:border-color .2s;color:var(--t)}
+.ai-source-input:focus{border-color:var(--primary)}
+.ai-gen-options{display:flex;flex-direction:column;gap:6px}
+.ai-option{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:500;color:var(--t2)}
+.ai-select{padding:4px 20px 4px 7px;border:1.5px solid var(--b);border-radius:var(--rsm);font-family:inherit;font-size:11px;color:var(--t);background:var(--s);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%2394a3b8'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;cursor:pointer}
+.ai-gen-btn{padding:10px 14px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .2s;box-shadow:0 2px 8px rgba(79,70,229,.3)}
+.ai-gen-btn:hover{box-shadow:0 4px 14px rgba(79,70,229,.45);transform:translateY(-1px)}
+.ai-gen-btn:disabled{opacity:.6;transform:none;cursor:not-allowed}
+.ai-spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-gen-status{padding:8px 10px;background:var(--s2);border:1px solid var(--b);border-radius:7px;font-size:11.5px;color:var(--t2);line-height:1.4}
+.ai-preview{display:flex;flex-direction:column;gap:6px}
+.ai-preview-header{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:600;color:var(--t2)}
+.ai-preview-add-btn{padding:5px 12px;background:var(--green);color:#fff;border:none;border-radius:6px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;transition:all .18s}
+.ai-preview-add-btn:hover{background:#047857}
+.ai-preview-list{display:flex;flex-direction:column;gap:4px;max-height:260px;overflow-y:auto}
+
+/* Checkbox select-all header */
+.apc-select-header{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:var(--s3);border-radius:6px;margin-bottom:2px}
+.apc-select-all-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--t2);cursor:pointer;user-select:none}
+.apc-selected-count{font-size:10.5px;color:var(--primary);font-weight:700}
+
+/* Individual preview card with checkbox */
+.ai-preview-card{background:var(--s2);border:1.5px solid var(--b);border-radius:8px;padding:7px 9px;display:flex;gap:8px;align-items:flex-start;transition:opacity .2s}
+.ai-preview-card:has(.apc-checkbox:checked){border-color:rgba(79,70,229,.3);background:rgba(79,70,229,.03)}
+.apc-check-wrap{display:flex;align-items:flex-start;padding-top:2px;flex-shrink:0}
+.apc-checkbox{width:14px;height:14px;accent-color:var(--primary);cursor:pointer;flex-shrink:0}
+.apc-content{flex:1;min-width:0}
+.apc-front{font-size:11.5px;font-weight:600;color:var(--t);margin-bottom:3px;word-break:break-word;line-height:1.4}
+.apc-back{font-size:11px;color:var(--primary);font-weight:500;line-height:1.4;word-break:break-word}
+.apc-back::before{content:'→ ';opacity:.5;font-size:10px}
+
+/* Manual add */
+.manual-add-panel{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.manual-add-header .manual-add-title{font-size:13px;font-weight:700;color:var(--t);margin-bottom:4px}
+.manual-add-header .manual-add-sub{font-size:11px;color:var(--t2);line-height:1.5}
+.manual-field{display:flex;flex-direction:column;gap:4px}
+.manual-label{font-size:11px;font-weight:600;color:var(--t2)}
+.manual-input{width:100%;padding:8px 10px;border:1.5px solid var(--b);border-radius:7px;font-family:inherit;font-size:12px;line-height:1.5;resize:vertical;outline:none;transition:border-color .2s;color:var(--t)}
+.manual-input:focus{border-color:var(--primary)}
+.manual-add-btn{padding:9px 14px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}
+.manual-add-btn:hover{background:#3730a3}
+.manual-bulk-divider{display:flex;align-items:center;gap:8px;color:var(--t3);font-size:11px;font-weight:500;margin:4px 0}
+.manual-bulk-divider::before,.manual-bulk-divider::after{content:'';flex:1;height:1px;background:var(--b)}
+.manual-bulk-hint{font-size:11px;color:var(--t2);line-height:1.5}
+.manual-bulk-hint code{background:var(--s3);padding:1px 4px;border-radius:4px;font-family:monospace;font-size:10.5px}
+.manual-bulk-btn{padding:7px 14px;background:var(--s3);color:var(--t2);border:1.5px solid var(--b);border-radius:7px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .18s}
+.manual-bulk-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+/* ── MODALS ── */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99999;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px)}
+.modal-box{background:#fff;border-radius:14px;padding:20px;width:90%;max-width:440px;box-shadow:0 8px 40px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:10px}
+.modal-title{font-size:15px;font-weight:700;color:var(--t)}
+.modal-sel-text{font-size:11.5px;color:var(--t2);background:var(--s2);border-radius:6px;padding:7px 10px;max-height:64px;overflow:hidden;text-overflow:ellipsis;line-height:1.5;border:1px solid var(--b)}
+.modal-input{width:100%;padding:8px 10px;border:1.5px solid var(--b);border-radius:7px;font-family:inherit;font-size:13px;outline:none;transition:border-color .2s;color:var(--t);resize:vertical}
+.modal-input:focus{border-color:var(--primary)}
+.modal-textarea{min-height:80px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+.modal-btn{padding:8px 16px;border-radius:7px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .18s}
+.modal-btn--cancel{background:var(--s3);color:var(--t2)}
+.modal-btn--cancel:hover{background:var(--b)}
+.modal-btn--save{background:var(--primary);color:#fff}
+.modal-btn--save:hover{background:#3730a3}
+
+/* ── TIMER TOAST ── */
+.timer-toast{position:fixed;bottom:20px;right:20px;background:#1e293b;color:#fff;border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(0,0,0,.22);z-index:9999;max-width:300px}
+.tt-icon{font-size:24px}
+.tt-title{font-size:13px;font-weight:700}
+.tt-sub{font-size:11px;opacity:.75;margin-top:1px}
+.tt-close{background:rgba(255,255,255,.1);border:none;color:#fff;border-radius:6px;width:24px;height:24px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tt-close:hover{background:rgba(255,255,255,.2)}
+
+/* ── TOAST ── */
+.ff-toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(6px);background:#1e293b;color:#fff;padding:9px 18px;border-radius:99px;font-size:13px;font-weight:600;z-index:99998;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.18)}
+
+/* ── MUSIC BAR ── */
+.music-bar{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.15);margin-left:10px}
+.music-label{font-size:14px;line-height:1}
+.music-select{padding:3px 20px 3px 6px;border:1px solid rgba(255,255,255,.25);border-radius:6px;font-family:inherit;font-size:11px;font-weight:600;color:#fff;background:rgba(255,255,255,.12);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;cursor:pointer;max-width:110px}
+.music-select option{color:#0f172a;background:#fff}
+.music-vol{-webkit-appearance:none;appearance:none;width:60px;height:3px;border-radius:99px;background:rgba(255,255,255,.3);outline:none;cursor:pointer}
+.music-vol::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);cursor:pointer}
+.music-toggle{font-size:11px !important;width:24px !important;height:24px !important}
+
+/* ── NOTE MARKER (inline in reader) ── */
+.doc-note-marker{
+  display:inline-flex;
+  align-items:center;
+  vertical-align:middle;
+  position:relative;
+  cursor:pointer;
+  margin:0 3px;
+  border-radius:4px;
+  padding:1px 3px;
+  background:#fef9c3;
+  border:1px solid #eab308;
+  transition:all .15s;
+  user-select:none;
+}
+.doc-note-marker:hover,.doc-note-marker:focus{background:#fde68a;outline:none;box-shadow:0 0 0 2px rgba(234,179,8,.35)}
+.doc-note-icon{display:block;pointer-events:none}
+.doc-note-standalone{margin-top:12px !important}
+
+/* ── NOTE POPUP ── */
+.doc-note-popup{
+  position:absolute;
+  bottom:calc(100% + 8px);
+  left:50%;
+  transform:translateX(-50%);
+  z-index:9999;
+  background:#fff;
+  border:1.5px solid #eab308;
+  border-radius:10px;
+  box-shadow:0 6px 24px rgba(0,0,0,.14);
+  padding:0;
+  min-width:220px;
+  max-width:300px;
+  font-family:var(--rf);
+  animation:notePopIn .15s ease;
+}
+@keyframes notePopIn{from{opacity:0;transform:translateX(-50%) translateY(4px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.dnp-header{display:flex;align-items:center;gap:6px;padding:8px 10px 6px;border-bottom:1px solid #fef08a;font-size:12px;font-weight:700;color:#854d0e}
+.dnp-close{margin-left:auto;background:none;border:none;cursor:pointer;font-size:12px;color:#a3a3a3;padding:0 2px;line-height:1}
+.dnp-close:hover{color:#ef4444}
+.dnp-selection{padding:6px 10px;font-size:11px;font-style:italic;color:#78716c;border-bottom:1px solid #fef08a;background:#fefce8;line-height:1.4}
+.dnp-body{padding:8px 10px 10px;font-size:12.5px;color:#1c1917;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+
+/* ── MODAL NOTE ICON ── */
+.modal-note-icon{display:inline-flex;align-items:center;margin-right:6px;vertical-align:middle}
+.modal-title{display:flex;align-items:center;font-size:15px;font-weight:700;color:var(--t)}
+
+/* ── RULER + DIM ACTIVE STATE ── */
+.a11y-action-btn--active {
+  background: var(--primary) !important;
+  color: #fff !important;
+  border-color: var(--primary) !important;
+}
+
+  </style>
+</head>
+<body>
+
+
+<!-- ═══ TOP BAR ═══ -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.2)"/>
+        <path d="M8 12h8M12 8v8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      FocusFlow <span class="topbar-divider">|</span> <span class="topbar-mode">📚 Study Room</span>
+    </div>
+  </div>
+  <div class="topbar-center">
+    <div class="pomodoro">
+      <button class="pom-mode-btn active" data-mode="focus">🎯 Focus 25m</button>
+      <button class="pom-mode-btn" data-mode="short">☕ Break 5m</button>
+      <button class="pom-mode-btn" data-mode="long">🌿 Long 15m</button>
+      <div class="pom-display"><span id="pomTime">25:00</span></div>
+      <button class="pom-btn" id="pomStartBtn">▶</button>
+      <button class="pom-btn" id="pomResetBtn">↺</button>
+      <div class="pom-sessions" id="pomSessions"></div>
+    </div>
+    <div class="music-bar">
+      <span class="music-label">🎵</span>
+      <select class="music-select" id="musicTrack">
+        <option value="none">Off</option>
+        <option value="lofi">Lofi Beats</option>
+        <option value="rain">Rain</option>
+        <option value="whitenoise">White Noise</option>
+        <option value="brownoise">Brown Noise</option>
+        <option value="cafe">Café Chatter</option>
+        <option value="forest">Forest</option>
+        <option value="ocean">Ocean Waves</option>
+      </select>
+      <input type="range" class="music-vol" id="musicVol" min="0" max="100" value="40" title="Volume"/>
+      <button class="pom-btn music-toggle" id="musicToggle" title="Play/Pause music">▶</button>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="stats-pill"><span id="statsText">0 min today</span></div>
+    <button class="topbar-btn" id="toggleFlashcardsBtn">🃏 Cards <span class="fc-count" id="fcCount">0</span></button>
+  </div>
+</header>
+
+<!-- ═══ A11Y BAR ═══ -->
+<div class="a11y-bar">
+  <span class="a11y-label">Font:</span>
+  <select class="a11y-select" id="a11yFont">
+    <option value="lexend">Lexend (ADHD ⭐)</option>
+    <option value="atkinson">Atkinson Hyperlegible</option>
+    <option value="opendyslexic">OpenDyslexic</option>
+    <option value="arial">Arial</option>
+    <option value="verdana">Verdana</option>
+    <option value="georgia">Georgia</option>
+  </select>
+  <label class="a11y-control"><span>Size</span><input type="range" class="a11y-slider" id="a11ySize" min="14" max="28" value="18" step="1"/><span id="a11ySizeVal">18px</span></label>
+  <label class="a11y-control"><span>Line H</span><input type="range" class="a11y-slider" id="a11ySpacing" min="1.4" max="2.8" value="1.8" step="0.1"/><span id="a11ySpacingVal">1.8×</span></label>
+  <label class="a11y-control"><span>Width</span><input type="range" class="a11y-slider" id="a11yWidth" min="480" max="1100" value="760" step="40"/><span id="a11yWidthVal">760px</span></label>
+  <div class="a11y-tints">
+    <button class="a11y-tint active" data-tint="white"    style="background:#fff" title="White"></button>
+    <button class="a11y-tint" data-tint="cream"    style="background:#fdf6e3" title="Cream"></button>
+    <button class="a11y-tint" data-tint="yellow"   style="background:#fefce8" title="Yellow"></button>
+    <button class="a11y-tint" data-tint="blue"     style="background:#eff6ff" title="Blue"></button>
+    <button class="a11y-tint" data-tint="lavender" style="background:#f5f3ff" title="Lavender"></button>
+    <button class="a11y-tint" data-tint="dark"     style="background:#1e293b;border-color:#475569" title="Dark"></button>
+  </div>
+  <div class="a11y-divider"></div>
+  <span class="a11y-label">Highlight:</span>
+  <div class="a11y-highlights">
+    <button class="hl-btn active" data-color="#fde68a" style="background:#fde68a" title="Yellow"></button>
+    <button class="hl-btn" data-color="#bbf7d0" style="background:#bbf7d0" title="Green"></button>
+    <button class="hl-btn" data-color="#bfdbfe" style="background:#bfdbfe" title="Blue"></button>
+    <button class="hl-btn" data-color="#fecdd3" style="background:#fecdd3" title="Pink"></button>
+    <button class="hl-btn hl-erase" data-color="erase" title="Erase">✕</button>
+  </div>
+  <div class="a11y-divider"></div>
+  <button class="a11y-action-btn" id="rulerBtn" title="Toggle reading ruler">📏 Ruler</button>
+  <button class="a11y-action-btn" id="dimBtn" title="Toggle focus dim mode">🌗 Dim</button>
+  <button class="a11y-action-btn" id="makeFlashcardBtn">🃏 Flashcard</button>
+  <button class="a11y-action-btn" id="addNoteBtn">📝 Note</button>
+</div>
+
+<!-- ═══ MAIN LAYOUT ═══ -->
+<div class="main-layout">
+
+  <!-- ── DOC PANEL ── -->
+  <main class="doc-panel" id="docPanel">
+
+    <!-- ======= LANDING ======= -->
+    <div class="landing" id="landing">
+      <div class="landing-hero">
+        <div class="landing-title">Load your study material</div>
+        <div class="landing-sub">Choose any method below — all formats are rendered with your accessibility settings</div>
+      </div>
+
+      <div class="upload-grid">
+
+        <!-- Image -->
+        <div class="upload-card">
+          <div class="uc-icon">🖼️</div>
+          <div class="uc-title">Photo / Image</div>
+          <div class="uc-desc">Upload photos of your notes, textbook pages, or whiteboard. Supports multiple images.</div>
+          <div class="uc-formats">JPG · PNG · GIF · WEBP</div>
+          <button class="uc-btn uc-btn--purple" id="btnUploadImage">Choose Images</button>
+          <input type="file" id="inputImage" accept="image/*" style="display:none" multiple/>
+        </div>
+
+        <!-- File -->
+        <div class="upload-card">
+          <div class="uc-icon">📄</div>
+          <div class="uc-title">Word / Text File</div>
+          <div class="uc-desc">Upload a .txt, .docx, or .md file and it will be rendered with your reading font and spacing.</div>
+          <div class="uc-formats">TXT · DOCX · MD · RTF</div>
+          <button class="uc-btn uc-btn--blue" id="btnUploadDoc">Choose File</button>
+          <input type="file" id="inputDoc" accept=".txt,.text,.docx,.doc,.rtf,.md" style="display:none"/>
+        </div>
+
+        <!-- Google Docs -->
+        <div class="upload-card upload-card--gdocs">
+          <div class="uc-icon">
+            <svg width="32" height="32" viewBox="0 0 48 48">
+              <rect width="48" height="48" rx="8" fill="#1A73E8"/>
+              <path d="M14 13h13l9 9v15a2 2 0 01-2 2H14a2 2 0 01-2-2V15a2 2 0 012-2z" fill="white"/>
+              <path d="M27 13l9 9h-9V13z" fill="#A8C7FA"/>
+              <rect x="16" y="25" width="16" height="2" rx="1" fill="#1A73E8"/>
+              <rect x="16" y="29" width="16" height="2" rx="1" fill="#1A73E8"/>
+              <rect x="16" y="33" width="10" height="2" rx="1" fill="#1A73E8"/>
+            </svg>
+          </div>
+          <div class="uc-title">Google Docs Link</div>
+          <div class="uc-desc">Paste a shareable link — the doc is fetched and rendered in your reading style automatically.</div>
+          <div class="uc-formats">Must be set to "Anyone with the link can view"</div>
+          <input type="url" id="gdocsUrl" class="gdocs-input" placeholder="https://docs.google.com/document/d/..."/>
+          <div class="gdocs-hint" id="gdocsHint">Share → Anyone with the link → Viewer</div>
+          <button class="uc-btn uc-btn--green" id="btnLoadGdocs">Load Google Doc</button>
+        </div>
+
+        <!-- Paste -->
+        <div class="upload-card upload-card--paste">
+          <div class="uc-icon">✍️</div>
+          <div class="uc-title">Paste or Type Notes</div>
+          <div class="uc-desc">Copy text from anywhere — a website, PDF viewer, or notes app — and paste it directly here.</div>
+          <textarea id="pasteArea" class="paste-area" placeholder="Paste your study material here...&#10;&#10;Tip: Open your PDF separately, press Ctrl+A then Ctrl+C, then paste here."></textarea>
+          <div class="paste-footer">
+            <span class="paste-count" id="pasteCharCount">0 chars</span>
+            <button class="uc-btn uc-btn--teal" id="btnLoadPaste">Load Text →</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ======= READER ======= -->
+    <div class="reader-area" id="readerArea" style="display:none">
+      <div class="reader-header">
+        <button class="back-btn" id="backBtn">← Back</button>
+        <div class="reader-title" id="readerTitle">Document</div>
+        <div class="reader-controls">
+          <div class="progress-wrap">
+            <div class="progress-bar-outer"><div class="progress-bar-inner" id="readProgress"></div></div>
+            <span id="progressPct">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image viewer -->
+      <div id="imageViewer" style="display:none">
+        <div class="img-toolbar">
+          <button class="img-nav-btn" id="imgPrev">◀ Prev</button>
+          <span class="img-counter" id="imgCounter">1 / 1</span>
+          <button class="img-nav-btn" id="imgNext">Next ▶</button>
+          <label class="a11y-control" style="margin-left:12px">
+            <span>Zoom</span>
+            <input type="range" id="imgZoom" min="50" max="200" value="100" step="10"/>
+            <span id="imgZoomVal">100%</span>
+          </label>
+        </div>
+        <div class="img-scroll-area"><img id="imgDisplay" alt="Study material" draggable="false"/></div>
+      </div>
+
+      <!-- Text reader — Google Docs style -->
+      <div class="reader-content" id="readerContent" style="display:none">
+        <div class="gdocs-page">
+          <div class="gdocs-inner" id="readerInner"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selection menu -->
+    <div class="selection-menu" id="selectionMenu" style="display:none">
+      <button class="sel-btn" id="selHighlight">🖊️ Highlight</button>
+      <button class="sel-btn" id="selFlashcard">🃏 Flashcard</button>
+      <button class="sel-btn" id="selNote">📝 Note</button>
+      <button class="sel-btn" id="selCopy">📋 Copy</button>
+    </div>
+
+  </main>
+
+  <!-- ── FLASHCARD PANEL ── -->
+  <aside class="flashcard-panel" id="flashcardPanel">
+
+    <!-- Panel header with tabs -->
+    <div class="fc-panel-header">
+      <div class="fc-tabs">
+        <button class="fc-tab active" data-fctab="cards">🃏 My Cards</button>
+        <button class="fc-tab" data-fctab="generate">⚡ Auto-Generate</button>
+        <button class="fc-tab" data-fctab="manual">✏️ Add Manually</button>
+      </div>
+    </div>
+
+    <!-- ─── TAB: MY CARDS ─── -->
+    <div class="fc-tab-panel active" id="fctab-cards">
+      <div class="fc-actions-bar">
+        <button class="fc-action-btn fc-action-btn--primary" id="studyModeBtn">▶ Study All</button>
+        <button class="fc-action-btn fc-action-btn--danger"  id="clearCardsBtn">🗑 Clear</button>
+      </div>
+
+      <!-- Study mode -->
+      <div class="study-mode-view" id="studyModeView" style="display:none">
+        <div class="sm-progress" id="smProgress">Card 1 of 0</div>
+        <div class="sm-card" id="smCard">
+          <div class="sm-face" id="smFront"></div>
+          <div class="sm-face sm-back-face" id="smBack" style="display:none"></div>
+        </div>
+        <div class="sm-actions">
+          <button class="sm-btn sm-btn--flip" id="smFlip">👁 Show Answer</button>
+          <div class="sm-rate" id="smRate" style="display:none">
+            <button class="sm-btn sm-btn--wrong" id="smWrong">✗ Again</button>
+            <button class="sm-btn sm-btn--right" id="smRight">✓ Got it!</button>
+          </div>
+        </div>
+        <div class="sm-keys-hint">Space = flip &nbsp;·&nbsp; ← Again &nbsp;·&nbsp; → Got it</div>
+        <button class="sm-exit" id="smExit">← Back to list</button>
+      </div>
+
+      <!-- Card list -->
+      <div id="cardListView">
+        <div class="fc-empty" id="fcEmpty">
+          <div class="fc-empty-icon">🃏</div>
+          <div class="fc-empty-title">No flashcards yet</div>
+          <div class="fc-empty-sub">Select text and tap "🃏 Flashcard", use Auto-Generate, or add cards manually</div>
+        </div>
+        <div class="fc-list" id="fcList"></div>
+      </div>
+    </div>
+
+    <!-- ─── TAB: AUTO GENERATE ─── -->
+    <div class="fc-tab-panel" id="fctab-generate">
+      <div class="ai-gen-panel">
+        <div class="ai-gen-header">
+          <div class="ai-gen-title">⚡ Auto-Generate Flashcards</div>
+          <div class="ai-gen-sub">Paste your notes and we'll automatically extract key terms, definitions, and concepts into flashcards — no internet required.</div>
+        </div>
+
+        <textarea class="ai-source-input" id="aiSourceText" placeholder="Paste your study notes here...&#10;&#10;Works best with:&#10;• Notes with definitions (Term: Definition)&#10;• Bullet point lists&#10;• Any structured study text"></textarea>
+
+        <div class="ai-gen-options">
+          <label class="ai-option">
+            <span>Max cards to generate</span>
+            <select id="aiCardCount" class="ai-select">
+              <option value="5">5 cards</option>
+              <option value="10" selected>10 cards</option>
+              <option value="15">15 cards</option>
+              <option value="20">20 cards</option>
+              <option value="999">All found</option>
+            </select>
+          </label>
+          <label class="ai-option">
+            <span>Extract from</span>
+            <select id="aiDifficulty" class="ai-select">
+              <option value="definitions" selected>Definitions &amp; Terms</option>
+              <option value="questions">Questions &amp; Answers</option>
+              <option value="bullets">Bullet Points</option>
+              <option value="all">All of the above</option>
+            </select>
+          </label>
+        </div>
+
+        <button class="ai-gen-btn" id="btnAiGenerate">
+          <span id="aiGenBtnText">⚡ Generate Flashcards</span>
+          <div class="ai-spinner" id="aiSpinner" style="display:none"></div>
+        </button>
+
+        <div class="ai-gen-status" id="aiGenStatus" style="display:none"></div>
+
+        <!-- Preview of generated cards before adding -->
+        <div class="ai-preview" id="aiPreview" style="display:none">
+          <div class="ai-preview-header">
+            <span id="aiPreviewCount">0 cards found</span>
+            <button class="ai-preview-add-btn" id="btnAddAllCards">+ Add Selected</button>
+          </div>
+          <div class="ai-preview-list" id="aiPreviewList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TAB: MANUAL ADD ─── -->
+    <div class="fc-tab-panel" id="fctab-manual">
+      <div class="manual-add-panel">
+        <div class="manual-add-header">
+          <div class="manual-add-title">✏️ Add Cards Manually</div>
+          <div class="manual-add-sub">Type your own question and answer — great for custom definitions or tricky concepts.</div>
+        </div>
+        <div class="manual-field">
+          <label class="manual-label">Front — Question or Term</label>
+          <textarea class="manual-input" id="manualFront" placeholder="e.g. What is osmosis?" rows="3"></textarea>
+        </div>
+        <div class="manual-field">
+          <label class="manual-label">Back — Answer or Definition</label>
+          <textarea class="manual-input" id="manualBack" placeholder="e.g. The movement of water molecules through a semi-permeable membrane from an area of low solute concentration to an area of high solute concentration." rows="4"></textarea>
+        </div>
+        <button class="manual-add-btn" id="btnManualAdd">+ Add Flashcard</button>
+
+        <div class="manual-bulk-divider">
+          <span>or bulk import</span>
+        </div>
+        <div class="manual-bulk-hint">Paste multiple cards — one per line in format: <code>Question | Answer</code></div>
+        <textarea class="manual-input" id="bulkInput" rows="4" placeholder="What is mitosis? | Cell division producing two identical daughter cells&#10;What is meiosis? | Cell division producing four genetically different cells"></textarea>
+        <button class="manual-bulk-btn" id="btnBulkAdd">Import Lines</button>
+      </div>
+    </div>
+
+  </aside>
+
+</div><!-- .main-layout -->
+
+<!-- ═══ FLASHCARD CREATION MODAL (from selection) ═══ -->
+<div class="modal-backdrop" id="fcModal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-title">🃏 Create Flashcard</div>
+    <div class="modal-sel-text" id="fcSelText"></div>
+    <input class="modal-input" id="fcFront" placeholder="Question / term (front)..."/>
+    <textarea class="modal-input modal-textarea" id="fcBack" rows="4" placeholder="Answer / definition (back)..."></textarea>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn--cancel" id="fcCancel">Cancel</button>
+      <button class="modal-btn modal-btn--save" id="fcSave">💾 Save Card</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NOTE MODAL ═══ -->
+<div class="modal-backdrop" id="noteModal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-title">
+      <span class="modal-note-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="3" width="18" height="18" rx="3" fill="#f0fdf4" stroke="#4f46e5" stroke-width="1.5"/>
+          <line x1="7" y1="8" x2="17" y2="8" stroke="#4f46e5" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="7" y1="12" x2="17" y2="12" stroke="#4f46e5" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="7" y1="16" x2="13" y2="16" stroke="#4f46e5" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="19" cy="19" r="4" fill="#4f46e5"/>
+          <path d="M19 17v2M18 19h2" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      Add Note
+    </div>
+    <div class="modal-sel-text" id="noteSelText"></div>
+    <textarea class="modal-input modal-textarea" id="noteText" rows="4" placeholder="Your note about this passage..."></textarea>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn--cancel" id="noteCancel">Cancel</button>
+      <button class="modal-btn modal-btn--save" id="noteSave">💾 Save Note</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TIMER TOAST ═══ -->
+<div class="timer-toast" id="timerToast" style="display:none">
+  <div class="tt-icon" id="ttIcon">🎯</div>
+  <div><div class="tt-title" id="ttTitle">Done!</div><div class="tt-sub" id="ttSub">Time for a break.</div></div>
+  <button class="tt-close" id="ttClose">✕</button>
+</div>
+
+
+<script>
+// ======================================
+// FocusFlow v2 – Study Room Logic
+// ======================================
+'use strict';
+
+// ── Accessibility settings ────────────────────────────────────────
+const FONT_FAMILIES = {
+  lexend:       '"Lexend", sans-serif',
+  atkinson:     '"Atkinson Hyperlegible", sans-serif',
+  opendyslexic: '"OpenDyslexic", "Comic Sans MS", cursive',
+  arial:        'Arial, Helvetica, sans-serif',
+  verdana:      'Verdana, Geneva, sans-serif',
+  georgia:      'Georgia, "Times New Roman", serif',
+};
+
+const TINT_BG = {
+  white:    '#ffffff',
+  cream:    '#fdf6e3',
+  yellow:   '#fefce8',
+  blue:     '#eff6ff',
+  lavender: '#f5f3ff',
+  dark:     '#1e293b',
+};
+const TINT_TEXT = { dark: '#e2e8f0' };
+
+let currentTint = 'white';
+let currentHlColor = '#fde68a';
+let flashcards = [];
+let notes = [];           // saved notes: {text, selection, timestamp}
+let studyIdx = 0;
+let studyFlipped = false;
+let studyCorrect = 0;
+let studyWrong = 0;
+let pomInterval = null;
+let pomSeconds = 25 * 60;
+let pomRunning = false;
+let pomMode = 'focus';
+let pomSessions = 0;
+let studyMinutes = 0;
+let statsInterval = null;
+let images = [];
+let imgIdx = 0;
+let selectionRange = null;
+let activeTab = 'cards';
+let rulerActive = false;
+let dimActive   = false;
+
+const POM_MODES = {
+  focus: { label: '🎯 Focus 25m', seconds: 25 * 60, emoji: '🎯', title: 'Focus' },
+  short: { label: '☕ Break 5m',  seconds: 5  * 60, emoji: '☕', title: 'Break' },
+  long:  { label: '🌿 Long 15m', seconds: 15 * 60, emoji: '🌿', title: 'Long Break' },
+};
+
+// ── DOM helpers ───────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const show = el => { if (el) el.style.display = ''; };
+const hide = el => { if (el) el.style.display = 'none'; };
+
+// ── Init ──────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  initA11y();
+  initPomodoro();
+  initMusic();
+  initRulerBtn();
+  initDimBtn();
+  initUpload();
+  initFlashcardPanel();
+  initSelectionMenu();
+  initModals();
+  loadSavedCards();
+  startStatsTimer();
+
+  try{const d=localStorage.getItem('ff_a11y');if(d)applyA11ySettings(JSON.parse(d));}catch(_){}
+});
+
+// ── A11Y BAR ─────────────────────────────────────────────────────
+function initA11y() {
+  const fontSel    = $('a11yFont');
+  const sizeSlider = $('a11ySize');
+  const sizeVal    = $('a11ySizeVal');
+  const spacingSl  = $('a11ySpacing');
+  const spacingVal = $('a11ySpacingVal');
+  const widthSl    = $('a11yWidth');
+  const widthVal   = $('a11yWidthVal');
+
+  function updateReaderVars() {
+    const font    = FONT_FAMILIES[fontSel.value] || '"Lexend", sans-serif';
+    const size    = sizeSlider.value + 'px';
+    const spacing = spacingSl.value;
+    const width   = widthSl.value + 'px';
+    document.documentElement.style.setProperty('--rf', font);
+    document.documentElement.style.setProperty('--rs', size);
+    document.documentElement.style.setProperty('--rl', spacing);
+    document.documentElement.style.setProperty('--rw', width);
+    sizeVal.textContent    = size;
+    spacingVal.textContent = spacing + '×';
+    widthVal.textContent   = width;
+  }
+
+  fontSel.addEventListener('change', updateReaderVars);
+  sizeSlider.addEventListener('input', updateReaderVars);
+  spacingSl.addEventListener('input', updateReaderVars);
+  widthSl.addEventListener('input', updateReaderVars);
+
+  // Tint buttons
+  document.querySelectorAll('.a11y-tint').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.a11y-tint').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentTint = btn.dataset.tint;
+      const bg = TINT_BG[currentTint] || '#ffffff';
+      const tc = TINT_TEXT[currentTint] || '#0f172a';
+      document.documentElement.style.setProperty('--rbg', bg);
+      document.documentElement.style.setProperty('--rc', tc);
+    });
+  });
+
+  // Highlight color buttons
+  document.querySelectorAll('.hl-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.color === 'erase') {
+        currentHlColor = 'erase';
+        document.querySelectorAll('.hl-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      } else {
+        currentHlColor = btn.dataset.color;
+        document.querySelectorAll('.hl-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    });
+  });
+
+  $('makeFlashcardBtn').addEventListener('click', () => openFcModalFromSelection());
+  $('addNoteBtn').addEventListener('click', () => openNoteModalFromSelection());
+}
+
+function applyA11ySettings(s) {
+  try{localStorage.setItem('ff_a11y',JSON.stringify(s));}catch(_){}
+  const FONT_MAP = {
+    lexend: 'lexend', atkinson: 'atkinson', opendyslexic: 'opendyslexic',
+    arial: 'arial', verdana: 'verdana', georgia: 'georgia',
+  };
+  const fontSel = $('a11yFont');
+  if (s.font && FONT_MAP[s.font]) fontSel.value = FONT_MAP[s.font];
+  if (s.fontSize) {
+    const sizes = [18, 19, 20, 22, 23, 27];
+    $('a11ySize').value = sizes[s.fontSize] || 18;
+  }
+  if (s.lineHeight) {
+    const lhs = [1.8, 1.9, 2.0, 2.1, 2.2, 2.4];
+    $('a11ySpacing').value = lhs[s.lineHeight] || 1.8;
+  }
+  $('a11yFont').dispatchEvent(new Event('change'));
+}
+
+// ── POMODORO ──────────────────────────────────────────────────────
+function initPomodoro() {
+  document.querySelectorAll('.pom-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pom-mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pomMode = btn.dataset.mode;
+      pomSeconds = POM_MODES[pomMode].seconds;
+      stopPomodoro();
+      updatePomDisplay();
+    });
+  });
+  $('pomStartBtn').addEventListener('click', togglePomodoro);
+  $('pomResetBtn').addEventListener('click', () => {
+    pomSeconds = POM_MODES[pomMode].seconds;
+    stopPomodoro();
+    updatePomDisplay();
+  });
+  updatePomDisplay();
+  updateSessionDots();
+}
+
+function togglePomodoro() {
+  if (pomRunning) stopPomodoro(); else startPomodoro();
+}
+function startPomodoro() {
+  pomRunning = true;
+  $('pomStartBtn').textContent = '⏸';
+  pomInterval = setInterval(() => {
+    pomSeconds--;
+    updatePomDisplay();
+    if (pomSeconds <= 0) {
+      stopPomodoro();
+      onPomComplete();
+    }
+  }, 1000);
+}
+function stopPomodoro() {
+  pomRunning = false;
+  $('pomStartBtn').textContent = '▶';
+  clearInterval(pomInterval);
+}
+function onPomComplete() {
+  if (pomMode === 'focus') {
+    pomSessions++;
+    updateSessionDots();
+    showTimerToast('🎯', 'Focus session done!', 'Time for a break.');
+  } else {
+    showTimerToast('✅', 'Break over!', 'Ready to focus again?');
+  }
+}
+function updatePomDisplay() {
+  const m = Math.floor(pomSeconds / 60).toString().padStart(2, '0');
+  const s = (pomSeconds % 60).toString().padStart(2, '0');
+  $('pomTime').textContent = `${m}:${s}`;
+  updateTabTitle();
+}
+function updateSessionDots() {
+  const el = $('pomSessions');
+  el.innerHTML = '';
+  for (let i = 0; i < Math.min(pomSessions, 4); i++) {
+    const d = document.createElement('span');
+    d.className = 'session-dot';
+    el.appendChild(d);
+  }
+}
+function showTimerToast(icon, title, sub) {
+  $('ttIcon').textContent = icon;
+  $('ttTitle').textContent = title;
+  $('ttSub').textContent = sub;
+  show($('timerToast'));
+}
+$('ttClose') && document.getElementById('ttClose').addEventListener('click', () => hide($('timerToast')));
+
+function startStatsTimer() {
+  statsInterval = setInterval(() => {
+    if (pomRunning && pomMode === 'focus') {
+      studyMinutes += 1/60;
+      $('statsText').textContent = Math.floor(studyMinutes) + ' min today';
+    }
+  }, 1000);
+}
+
+// ── TAB FAVICON ───────────────────────────────────────────────────
+// favicon is controlled by Chrome for extension pages — title shows timer status instead
+function updateTabFavicon() {}
+
+function updateTabTitle() {
+  const mode = POM_MODES[pomMode];
+  const m = Math.floor(pomSeconds / 60).toString().padStart(2, '0');
+  const s = (pomSeconds % 60).toString().padStart(2, '0');
+  if (pomRunning) {
+    document.title = mode.emoji + ' ' + m + ':' + s + ' · FocusFlow';
+    updateTabFavicon(mode.emoji);
+  } else {
+    document.title = '📚 FocusFlow – Study Room';
+    updateTabFavicon('📚');
+  }
+}
+
+// ── MUSIC SYSTEM (Web Audio API — no external URLs) ───────────────
+let audioCtx = null;
+let musicNodes = [];
+let musicPlaying = false;
+let musicTrackId = 'none';
+let masterGain = null;
+
+function getAudioCtx() {
+  if (!audioCtx || audioCtx.state === 'closed') audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function initMusic() {
+  const trackSel  = $('musicTrack');
+  const volSlider = $('musicVol');
+  const toggleBtn = $('musicToggle');
+  if (!trackSel) return;
+
+  trackSel.addEventListener('change', () => {
+    musicTrackId = trackSel.value;
+    if (musicPlaying) { stopMusic(); if (musicTrackId !== 'none') startMusic(); }
+  });
+  volSlider.addEventListener('input', () => {
+    if (masterGain) masterGain.gain.setTargetAtTime(parseInt(volSlider.value) / 100 * 0.7, audioCtx.currentTime, 0.1);
+  });
+  toggleBtn.addEventListener('click', () => {
+    if (musicPlaying) { stopMusic(); }
+    else {
+      if (musicTrackId === 'none') { trackSel.value = 'lofi'; musicTrackId = 'lofi'; }
+      startMusic();
+    }
+  });
+}
+
+function startMusic() {
+  stopMusic();
+  if (musicTrackId === 'none') return;
+  const ctx = getAudioCtx();
+  masterGain = ctx.createGain();
+  masterGain.gain.value = parseInt($('musicVol').value) / 100 * 0.7;
+  masterGain.connect(ctx.destination);
+  const builders = { lofi: buildLofi, rain: buildRain, whitenoise: buildWhiteNoise, brownoise: buildBrownNoise, cafe: buildCafe, forest: buildForest, ocean: buildOcean };
+  const fn = builders[musicTrackId];
+  if (fn) musicNodes = fn(ctx, masterGain);
+  musicPlaying = true;
+  if ($('musicToggle')) $('musicToggle').textContent = '⏸';
+}
+
+function stopMusic() {
+  musicNodes.forEach(n => { try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch(_){} });
+  musicNodes = [];
+  if (masterGain) { try { masterGain.disconnect(); } catch(_){} masterGain = null; }
+  musicPlaying = false;
+  if ($('musicToggle')) $('musicToggle').textContent = '▶';
+}
+
+function makeNoiseBuf(ctx, secs, type) {
+  const sr = ctx.sampleRate, buf = ctx.createBuffer(1, sr * secs, sr), d = buf.getChannelData(0);
+  let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+  for (let i = 0; i < d.length; i++) {
+    const w = Math.random() * 2 - 1;
+    if (type === 'brown') { b0 = (b0 + 0.02*w)/1.02; d[i] = b0 * 3.5; }
+    else if (type === 'pink') { b0=0.99886*b0+w*0.0555179;b1=0.99332*b1+w*0.0750759;b2=0.96900*b2+w*0.1538520;b3=0.86650*b3+w*0.3104856;b4=0.55000*b4+w*0.5329522;b5=-0.7616*b5-w*0.0168980;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.11;b6=w*0.115926; }
+    else { d[i] = w; }
+  }
+  return buf;
+}
+
+function loopNoise(ctx, buf, dest, gain) {
+  const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+  const g = ctx.createGain(); g.gain.value = gain;
+  src.connect(g); g.connect(dest); src.start(); return src;
+}
+
+function buildLofi(ctx, dest) {
+  const nodes = [];
+  const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1000;
+  const padG = ctx.createGain(); padG.gain.value=0.07;
+  lp.connect(padG); padG.connect(dest);
+  const chords = [[261.63,329.63,392],[293.66,369.99,440],[246.94,311.13,369.99],[261.63,329.63,392]];
+  const cLen = 2.5;
+  let t = ctx.currentTime + 0.1;
+  function schedChords() {
+    chords.forEach((ch, ci) => {
+      ch.forEach(fr => {
+        const o = ctx.createOscillator(); o.type='sawtooth'; o.frequency.value=fr; o.detune.value=(Math.random()-0.5)*14;
+        const g = ctx.createGain(); g.gain.setValueAtTime(0,t+ci*cLen); g.gain.linearRampToValueAtTime(1,t+ci*cLen+0.4); g.gain.linearRampToValueAtTime(0,t+ci*cLen+cLen);
+        o.connect(g); g.connect(lp); o.start(t+ci*cLen); o.stop(t+ci*cLen+cLen+0.1); nodes.push(o);
+      });
+    });
+    t += cLen * chords.length;
+  }
+  schedChords();
+  const chordTimer = setInterval(schedChords, cLen * chords.length * 1000);
+  nodes.push({stop:()=>clearInterval(chordTimer),disconnect:()=>{}});
+  // Vinyl crackle
+  nodes.push(loopNoise(ctx, makeNoiseBuf(ctx,6,'pink'), dest, 0.012));
+  // Kick drum
+  let kt = ctx.currentTime + 0.1;
+  function schedKicks() {
+    for (let k=0;k<8;k++) {
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.frequency.setValueAtTime(110,kt+k); o.frequency.exponentialRampToValueAtTime(40,kt+k+0.15);
+      g.gain.setValueAtTime(0.35,kt+k); g.gain.exponentialRampToValueAtTime(0.001,kt+k+0.2);
+      o.connect(g); g.connect(dest); o.start(kt+k); o.stop(kt+k+0.22); nodes.push(o);
+    }
+    kt += 8;
+  }
+  schedKicks();
+  const kickTimer = setInterval(schedKicks, 8000);
+  nodes.push({stop:()=>clearInterval(kickTimer),disconnect:()=>{}});
+  return nodes;
+}
+
+function buildRain(ctx, dest) {
+  const nodes = [];
+  const bp = ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1200; bp.Q.value=0.3;
+  const g = ctx.createGain(); g.gain.value=0.5; bp.connect(g); g.connect(dest);
+  const src = ctx.createBufferSource(); src.buffer=makeNoiseBuf(ctx,8,'white'); src.loop=true; src.connect(bp); src.start(); nodes.push(src);
+  const id = setInterval(()=>{
+    const o=ctx.createOscillator(), gd=ctx.createGain(), f=ctx.createBiquadFilter();
+    f.type='bandpass'; f.frequency.value=500+Math.random()*1500; f.Q.value=1;
+    o.type='sawtooth'; o.frequency.value=150+Math.random()*100;
+    gd.gain.setValueAtTime(0.25+Math.random()*0.25, ctx.currentTime);
+    gd.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.14);
+    o.connect(f); f.connect(gd); gd.connect(dest); o.start(); o.stop(ctx.currentTime+0.15); nodes.push(o);
+  }, 100+Math.random()*180);
+  nodes.push({stop:()=>clearInterval(id),disconnect:()=>{}});
+  return nodes;
+}
+
+function buildWhiteNoise(ctx, dest) { return [loopNoise(ctx, makeNoiseBuf(ctx,8,'white'), dest, 0.4)]; }
+function buildBrownNoise(ctx, dest) { return [loopNoise(ctx, makeNoiseBuf(ctx,8,'brown'), dest, 0.5)]; }
+
+function buildCafe(ctx, dest) {
+  const nodes = [];
+  const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=600;
+  const g = ctx.createGain(); g.gain.value=0.28; lp.connect(g); g.connect(dest);
+  nodes.push(loopNoise(ctx, makeNoiseBuf(ctx,8,'brown'), lp, 1));
+  const id = setInterval(()=>{
+    const o=ctx.createOscillator(), gc=ctx.createGain();
+    o.type='sine'; o.frequency.value=250+Math.random()*900;
+    gc.gain.setValueAtTime(0.06+Math.random()*0.06, ctx.currentTime);
+    gc.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.07);
+    o.connect(gc); gc.connect(dest); o.start(); o.stop(ctx.currentTime+0.08); nodes.push(o);
+  }, 350+Math.random()*600);
+  nodes.push({stop:()=>clearInterval(id),disconnect:()=>{}});
+  return nodes;
+}
+
+function buildForest(ctx, dest) {
+  const nodes = [];
+  const bp = ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=350; bp.Q.value=0.4;
+  const g = ctx.createGain(); g.gain.value=0.22; bp.connect(g); g.connect(dest);
+  nodes.push(loopNoise(ctx, makeNoiseBuf(ctx,8,'brown'), bp, 1));
+  const birds = [2400,2800,3200,3600,4000];
+  const id = setInterval(()=>{
+    if (Math.random()>0.45) return;
+    const fr=birds[Math.floor(Math.random()*birds.length)], len=0.06+Math.random()*0.1;
+    const o=ctx.createOscillator(), gc=ctx.createGain();
+    o.frequency.setValueAtTime(fr, ctx.currentTime);
+    o.frequency.linearRampToValueAtTime(fr*1.18, ctx.currentTime+len/2);
+    o.frequency.linearRampToValueAtTime(fr, ctx.currentTime+len);
+    gc.gain.setValueAtTime(0, ctx.currentTime); gc.gain.linearRampToValueAtTime(0.13, ctx.currentTime+0.02);
+    gc.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+len+0.02);
+    o.connect(gc); gc.connect(dest); o.start(); o.stop(ctx.currentTime+len+0.04); nodes.push(o);
+  }, 280);
+  nodes.push({stop:()=>clearInterval(id),disconnect:()=>{}});
+  return nodes;
+}
+
+function buildOcean(ctx, dest) {
+  const nodes = [];
+  const bp = ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=280; bp.Q.value=0.25;
+  const g = ctx.createGain(); g.gain.value=0.4; bp.connect(g); g.connect(dest);
+  nodes.push(loopNoise(ctx, makeNoiseBuf(ctx,8,'brown'), bp, 1));
+  const lfo = ctx.createOscillator(); lfo.frequency.value=0.2; lfo.type='sine';
+  const lfoG = ctx.createGain(); lfoG.gain.value=0.3;
+  lfo.connect(lfoG); lfoG.connect(g.gain); lfo.start(); nodes.push(lfo);
+  return nodes;
+}
+
+
+// ── UPLOAD ────────────────────────────────────────────────────────
+function initUpload() {
+  // Image upload
+  $('btnUploadImage').addEventListener('click', () => $('inputImage').click());
+  $('inputImage').addEventListener('change', e => {
+    const files = Array.from(e.target.files);
+    if (!files.length) return;
+    images = [];
+    let loaded = 0;
+    files.forEach((file, i) => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        images[i] = ev.target.result;
+        loaded++;
+        if (loaded === files.length) openImageViewer();
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = '';
+  });
+
+  // Text/doc file upload — FIX: preserve whitespace/newlines
+  $('btnUploadDoc').addEventListener('click', () => $('inputDoc').click());
+  $('inputDoc').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const ext = file.name.split('.').pop().toLowerCase();
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const raw = ev.target.result;
+      let title = file.name.replace(/\.[^.]+$/, '');
+      if (ext === 'txt' || ext === 'text' || ext === 'md') {
+        // FIX: use plain-text parser that preserves spacing & blank lines
+        openTextDocumentPreservingSpacing(raw, title, ext);
+      } else {
+        // For .docx/.rtf we can only read raw bytes; show friendly message
+        showToast('⚠️ For .docx files, please copy & paste the text below.');
+        $('pasteArea').value = '';
+        $('pasteArea').focus();
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  // Google Docs link load
+  $('btnLoadGdocs').addEventListener('click', loadGoogleDoc);
+  $('gdocsUrl').addEventListener('keydown', e => { if (e.key === 'Enter') loadGoogleDoc(); });
+
+  // Paste / type text
+  $('pasteArea').addEventListener('input', () => {
+    $('pasteCharCount').textContent = $('pasteArea').value.length + ' chars';
+  });
+  $('btnLoadPaste').addEventListener('click', () => {
+    const text = $('pasteArea').value.trim();
+    if (!text) { showToast('⚠️ Please paste some text first'); return; }
+    openTextDocumentPreservingSpacing(text, 'Pasted Notes', 'txt');
+  });
+
+  // Back button
+  $('backBtn').addEventListener('click', () => {
+    hide($('readerArea'));
+    show($('landing'));
+    $('pasteArea').value = '';
+    $('pasteCharCount').textContent = '0 chars';
+  });
+
+  // Image viewer controls
+  $('imgPrev').addEventListener('click', () => { imgIdx = Math.max(0, imgIdx - 1); showImage(); });
+  $('imgNext').addEventListener('click', () => { imgIdx = Math.min(images.length - 1, imgIdx + 1); showImage(); });
+  const zoomSlider = $('imgZoom');
+  zoomSlider.addEventListener('input', () => {
+    $('imgZoomVal').textContent = zoomSlider.value + '%';
+    $('imgDisplay').style.width = zoomSlider.value + '%';
+  });
+
+  // Toggle flashcard panel
+  $('toggleFlashcardsBtn').addEventListener('click', () => {
+    $('flashcardPanel').classList.toggle('collapsed');
+  });
+}
+
+// ── TEXT DOCUMENT PARSER — preserves spacing ─────────────────────
+// FIX: Instead of stripping all structure, we parse line-by-line,
+// preserving blank lines as paragraph breaks and indentation as-is.
+function openTextDocumentPreservingSpacing(text, title, ext) {
+  hide($('landing'));
+  show($('readerArea'));
+  hide($('imageViewer'));
+  show($('readerContent'));
+
+  $('readerTitle').textContent = title;
+  const inner = $('readerInner');
+  inner.innerHTML = '';
+
+  if (ext === 'md') {
+    inner.innerHTML = parseMd(text);
+  } else {
+    inner.innerHTML = parsePlainText(text);
+  }
+
+  // Update auto-fill source in the generate tab
+  $('aiSourceText').value = text.slice(0, 4000);
+
+  setupReadingProgress();
+  setupTextSelection();
+  updateFcCount();
+}
+
+// ── PLAIN TEXT PARSER ────────────────────────────────────────────
+// Preserves ALL spacing (single spaces, indentation, blank lines).
+// Detects: columns (tab or multi-space aligned), headings, Q&A pairs,
+// bullets, numbered lists, definitions, and plain paragraphs.
+function parsePlainText(text) {
+  text = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  const lines = text.split('\n');
+  let html = '';
+  let i = 0;
+
+  while (i < lines.length) {
+    const raw  = lines[i];
+    const line = raw.trim();
+
+    // ── Blank line → exact spacer (height = 1 line) ──────────────
+    if (!line) {
+      html += '<div class="doc-spacer"></div>';
+      i++; continue;
+    }
+
+    // ── Markdown headings (#, ##, ###) ───────────────────────────
+    const hm = line.match(/^(#{1,3})\s+(.+)$/);
+    if (hm) {
+      const lvl = hm[1].length;
+      html += `<h${lvl} class="doc-heading-${lvl}">${escHtml(hm[2])}</h${lvl}>`;
+      i++; continue;
+    }
+
+    // ── ALL-CAPS heading ──────────────────────────────────────────
+    if (line === line.toUpperCase() && line.length > 3 && line.length < 100 && /[A-Z]/.test(line) && !/\t/.test(line)) {
+      html += `<h1 class="doc-heading-1">${escHtml(line)}</h1>`;
+      i++; continue;
+    }
+
+    // ── Horizontal rule ───────────────────────────────────────────
+    if (/^[-=_*]{3,}$/.test(line)) {
+      html += '<hr class="doc-hr"/>'; i++; continue;
+    }
+
+    // ── COLUMN DETECTION ─────────────────────────────────────────
+    // Collect a "block" of consecutive non-blank lines and check if
+    // they look like a table (tabs or consistent multi-space alignment).
+    // We look ahead to see if ≥2 consecutive lines both have columns.
+    {
+      const blockEnd = collectBlock(lines, i);           // index of first blank/end after block
+      const blockLines = lines.slice(i, blockEnd);
+
+      if (blockLines.length >= 1) {
+        const colResult = detectColumns(blockLines);
+        if (colResult) {
+          html += renderTable(colResult);
+          i = blockEnd; continue;
+        }
+      }
+    }
+
+    // ── Numbered Q&A format: "1.Question" / "-Answer" ────────────
+    const qaNumRe = /^(\d+)[.)]\s*(.+)$/;
+    const ansRe   = /^[-*•]\s*(.+)$/;
+    const qm = line.match(qaNumRe);
+    if (qm) {
+      let question = qm[2];
+      let j = i + 1;
+      while (j < lines.length && lines[j].trim() && !lines[j].trim().match(ansRe) && !lines[j].trim().match(qaNumRe)) {
+        question += ' ' + lines[j].trim();
+        j++;
+      }
+      let answer = '';
+      while (j < lines.length && lines[j].trim().match(ansRe)) {
+        answer += (answer ? ' ' : '') + lines[j].trim().match(ansRe)[1];
+        j++;
+      }
+      if (answer) {
+        html += `<div class="doc-qa-pair">
+          <div class="doc-qa-q"><span class="doc-qa-num">${qm[1]}.</span>${escHtml(question)}</div>
+          <div class="doc-qa-a">${escHtml(answer)}</div>
+        </div>`;
+        i = j; continue;
+      }
+      // No answer found → fall through
+    }
+
+    // ── Bullet list ───────────────────────────────────────────────
+    if (/^[-•*+]\s/.test(line)) {
+      html += '<ul class="doc-list">';
+      while (i < lines.length && lines[i].trim() && /^[-•*+]\s/.test(lines[i].trim())) {
+        html += `<li>${renderInlineSpacing(lines[i].trim().replace(/^[-•*+]\s+/, ''))}</li>`;
+        i++;
+      }
+      html += '</ul>'; continue;
+    }
+
+    // ── Numbered list ─────────────────────────────────────────────
+    if (/^\d+[.)]\s/.test(line)) {
+      html += '<ol class="doc-list numbered">';
+      while (i < lines.length && lines[i].trim() && /^\d+[.)]\s/.test(lines[i].trim())) {
+        html += `<li>${renderInlineSpacing(lines[i].trim().replace(/^\d+[.)]\s+/, ''))}</li>`;
+        i++;
+      }
+      html += '</ol>'; continue;
+    }
+
+    // ── Term: Definition ──────────────────────────────────────────
+    const defm = line.match(/^([^:\t]{2,45}):\s{2,}(.{5,})$/);
+    if (defm) {
+      html += `<div class="doc-definition"><span class="def-term">${escHtml(defm[1])}: </span><span class="def-body">${escHtml(defm[2])}</span></div>`;
+      i++; continue;
+    }
+
+    // ── Regular paragraph ─────────────────────────────────────────
+    // Collect until blank line, preserve every line break AND indentation.
+    let paraLines = [];
+    while (i < lines.length && lines[i].trim()) {
+      // Preserve leading spaces as non-breaking: convert to &nbsp; runs
+      paraLines.push(renderInlineSpacing(lines[i]));
+      i++;
+    }
+    html += `<p class="doc-para">${paraLines.join('<br>')}</p>`;
+  }
+
+  return html || `<p class="doc-para">${escHtml(text)}</p>`;
+}
+
+// Returns the index just past the current non-blank block
+function collectBlock(lines, start) {
+  let j = start;
+  while (j < lines.length && lines[j].trim()) j++;
+  return j;
+}
+
+// Converts leading spaces to &nbsp; so single-space indentation is visible,
+// and encodes the rest of the line safely.
+function renderInlineSpacing(raw) {
+  // Preserve leading whitespace: spaces → &nbsp;, tabs → 4×&nbsp;
+  const leadMatch = raw.match(/^(\s*)(.*?)(\s*)$/s);
+  if (!leadMatch) return escHtml(raw);
+  const leading  = leadMatch[1].replace(/ /g, '\u00a0').replace(/\t/g, '\u00a0\u00a0\u00a0\u00a0');
+  const trailing = leadMatch[3].replace(/ /g, '\u00a0');
+  // For the body, preserve runs of 2+ spaces
+  const body = escHtml(leadMatch[2]).replace(/  +/g, m => '\u00a0'.repeat(m.length));
+  return leading + body + trailing;
+}
+
+// ── COLUMN DETECTOR ───────────────────────────────────────────────
+// Returns null if not a table, or { headers, rows, sep } if it is.
+// Supports: tab-separated, pipe-separated, and multi-space-aligned columns.
+function detectColumns(blockLines) {
+  if (!blockLines.length) return null;
+
+  // ── Tab-separated (most reliable) ────────────────────────────
+  if (blockLines.every(l => l.includes('\t'))) {
+    const rows = blockLines.map(l => l.split('\t').map(c => c.trim()));
+    const cols = Math.max(...rows.map(r => r.length));
+    if (cols >= 2) {
+      return { type: 'tab', rows, cols };
+    }
+  }
+
+  // ── Pipe-separated (Markdown table style) ────────────────────
+  if (blockLines.every(l => l.trim().includes('|'))) {
+    const rows = blockLines
+      .filter(l => !/^[\s|:-]+$/.test(l))   // skip separator rows like |---|---|
+      .map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+    const cols = Math.max(...rows.map(r => r.length));
+    if (cols >= 2 && rows.length >= 1) {
+      // Check if first row looks like a header (check separator line present)
+      const hasSep = blockLines.some(l => /^[\s|:-]+$/.test(l));
+      return { type: 'pipe', rows, cols, hasSep };
+    }
+  }
+
+  // ── Multi-space aligned (≥2 spaces between columns) ──────────
+  // Strategy: find consistent column break positions across ≥2 lines
+  if (blockLines.length >= 2) {
+    const result = detectSpaceAlignedColumns(blockLines);
+    if (result) return result;
+  }
+
+  return null;
+}
+
+// Detects columns aligned with 2+ spaces (common in plain-text TXT exports)
+function detectSpaceAlignedColumns(lines) {
+  // Find positions where ALL lines have ≥2 spaces (column gap positions)
+  const minLen = Math.min(...lines.map(l => l.length));
+  if (minLen < 4) return null;
+
+  // Build a "gap map": position i is a gap if all lines have space at i and i+1
+  const gapPositions = [];
+  for (let pos = 1; pos < minLen - 1; pos++) {
+    const allSpace = lines.every(l => l[pos] === ' ' && l[pos - 1] === ' ');
+    if (allSpace) gapPositions.push(pos);
+  }
+  if (!gapPositions.length) return null;
+
+  // Cluster adjacent gap positions → find column split points
+  const splits = [];
+  let runStart = gapPositions[0];
+  for (let k = 1; k <= gapPositions.length; k++) {
+    if (k === gapPositions.length || gapPositions[k] !== gapPositions[k - 1] + 1) {
+      // End of a run: split at the middle of the gap
+      const mid = Math.floor((runStart + gapPositions[k - 1]) / 2);
+      splits.push(mid);
+      if (k < gapPositions.length) runStart = gapPositions[k];
+    }
+  }
+
+  if (!splits.length) return null;
+
+  // Split each line at split positions
+  const rows = lines.map(line => {
+    const cells = [];
+    let prev = 0;
+    for (const sp of splits) {
+      cells.push(line.slice(prev, sp).trimEnd());
+      prev = sp;
+    }
+    cells.push(line.slice(prev).trimEnd());
+    return cells.map(c => c.trim());
+  });
+
+  const cols = Math.max(...rows.map(r => r.length));
+  if (cols < 2) return null;
+
+  // Sanity: at least half the lines should have content in col 2+
+  const populated = rows.filter(r => r.length >= 2 && r[1].trim()).length;
+  if (populated < Math.ceil(lines.length * 0.5)) return null;
+
+  return { type: 'space', rows, cols };
+}
+
+// ── TABLE RENDERER ────────────────────────────────────────────────
+function renderTable({ type, rows, cols, hasSep }) {
+  // First row = header if: pipe table with separator, or tab/space table
+  // where first row has ALL cells non-empty and rest have some empty
+  const firstAllFilled = rows[0] && rows[0].every(c => c.trim());
+  const useHeader = hasSep || (firstAllFilled && rows.length > 1);
+
+  let html = '<div class="doc-table-wrap"><table class="doc-table">';
+
+  rows.forEach((row, ri) => {
+    html += '<tr>';
+    // Pad row to full column count
+    for (let ci = 0; ci < cols; ci++) {
+      const cell = row[ci] !== undefined ? row[ci] : '';
+      if (ri === 0 && useHeader) {
+        html += `<th>${escHtml(cell)}</th>`;
+      } else {
+        html += `<td>${renderInlineSpacing(cell)}</td>`;
+      }
+    }
+    html += '</tr>';
+  });
+
+  html += '</table></div>';
+  return html;
+}
+
+// Minimal markdown parser
+function parseMd(text) {
+  text = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  const lines = text.split('\n');
+  let html = '';
+  let inList = false;
+  let listTag = '';
+  let i = 0;
+
+  const closeLists = () => {
+    if (inList) { html += `</${listTag}>`; inList = false; listTag = ''; }
+  };
+
+  const inlineFormat = s =>
+    escHtml(s)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/__(.+?)__/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/_(.+?)_/g, '<em>$1</em>')
+      .replace(/`(.+?)`/g, '<code class="doc-code">$1</code>');
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    // Blank line
+    if (!trimmed) { closeLists(); i++; continue; }
+
+    // Headings
+    const hm = trimmed.match(/^(#{1,3})\s+(.+)$/);
+    if (hm) {
+      closeLists();
+      const lvl = hm[1].length;
+      html += `<h${lvl} class="doc-heading-${lvl}">${inlineFormat(hm[2])}</h${lvl}>`;
+      i++; continue;
+    }
+
+    // HR
+    if (/^[-=_*]{3,}$/.test(trimmed)) {
+      closeLists();
+      html += `<hr class="doc-hr"/>`;
+      i++; continue;
+    }
+
+    // Bullet list
+    const bm = trimmed.match(/^[-*+]\s+(.+)$/);
+    if (bm) {
+      if (!inList || listTag !== 'ul') { closeLists(); html += '<ul class="doc-list">'; inList = true; listTag = 'ul'; }
+      html += `<li>${inlineFormat(bm[1])}</li>`;
+      i++; continue;
+    }
+
+    // Numbered list
+    const nm = trimmed.match(/^\d+[.)]\s+(.+)$/);
+    if (nm) {
+      if (!inList || listTag !== 'ol') { closeLists(); html += '<ol class="doc-list numbered">'; inList = true; listTag = 'ol'; }
+      html += `<li>${inlineFormat(nm[1])}</li>`;
+      i++; continue;
+    }
+
+    // Code block
+    if (trimmed.startsWith('```')) {
+      closeLists();
+      let code = '';
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith('```')) {
+        code += escHtml(lines[i]) + '\n';
+        i++;
+      }
+      html += `<pre class="doc-pre">${code}</pre>`;
+      i++; continue;
+    }
+
+    // Paragraph
+    closeLists();
+    html += `<p class="doc-para">${inlineFormat(trimmed)}</p>`;
+    i++;
+  }
+  closeLists();
+  return html;
+}
+
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// ── GOOGLE DOCS LOADER ────────────────────────────────────────────
+// Strategy: HTML export first (preserves images, links, tables),
+// then published HTML, then plain text as last resort.
+async function loadGoogleDoc() {
+  const url = $('gdocsUrl').value.trim();
+  if (!url) { showToast('⚠️ Please enter a Google Docs URL'); return; }
+
+  const match = url.match(/\/d\/([a-zA-Z0-9_-]{20,})/);
+  if (!match) {
+    $('gdocsHint').textContent = '❌ Invalid Google Docs URL — copy the link from Share menu';
+    return;
+  }
+  const docId = match[1];
+
+  const btn = $('btnLoadGdocs');
+  btn.disabled = true;
+  btn.textContent = 'Loading…';
+  $('gdocsHint').textContent = 'Fetching document…';
+
+  // Strategy 1: HTML export — best, keeps images + tables + links
+  try {
+    const res = await fetch(`https://docs.google.com/document/d/${docId}/export?format=html`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    openGoogleDocHtml(await res.text(), docId);
+    $('gdocsHint').textContent = '✅ Loaded! Images, tables and links preserved.';
+    btn.disabled = false; btn.textContent = 'Load Google Doc'; return;
+  } catch (_) {}
+
+  // Strategy 2: Published HTML
+  try {
+    const res2 = await fetch(`https://docs.google.com/document/d/${docId}/pub`);
+    if (!res2.ok) throw new Error('HTTP ' + res2.status);
+    openGoogleDocHtml(await res2.text(), docId);
+    $('gdocsHint').textContent = '✅ Loaded (published view). Publish doc to show images.';
+    btn.disabled = false; btn.textContent = 'Load Google Doc'; return;
+  } catch (_) {}
+
+  // Strategy 3: Plain text (no images)
+  try {
+    const res3 = await fetch(`https://docs.google.com/document/d/${docId}/export?format=txt`);
+    if (!res3.ok) throw new Error('HTTP ' + res3.status);
+    openTextDocumentPreservingSpacing(await res3.text(), 'Google Doc', 'txt');
+    $('gdocsHint').textContent = '⚠️ Loaded as plain text — images unavailable. Make doc public for rich content.';
+    btn.disabled = false; btn.textContent = 'Load Google Doc'; return;
+  } catch (_) {}
+
+  $('gdocsHint').textContent = '❌ Could not load — set sharing to "Anyone with the link → Viewer"';
+  showToast('❌ Failed to load Google Doc');
+  btn.disabled = false; btn.textContent = 'Load Google Doc';
+}
+
+// ── GOOGLE DOC HTML RENDERER ──────────────────────────────────────
+// Renders exported HTML faithfully: images, links, bold/italic,
+// colspan/rowspan, nested tables, exact spacing preserved.
+function openGoogleDocHtml(rawHtml, docId) {
+  const parser = new DOMParser();
+  const srcDoc = parser.parseFromString(rawHtml, 'text/html');
+  const body = srcDoc.querySelector('#contents') ||
+               srcDoc.querySelector('#body')     ||
+               srcDoc.body;
+  if (!body) { showToast('⚠️ Could not parse document'); return; }
+
+  function renderChildren(el) {
+    let out = '';
+    el.childNodes.forEach(child => { out += renderEl(child); });
+    return out;
+  }
+
+  function renderEl(el) {
+    // Text node — preserve spacing exactly
+    if (el.nodeType === 3) {
+      return renderInlineSpacing(el.textContent);
+    }
+    if (el.nodeType !== 1) return '';
+    const tag = el.tagName.toLowerCase();
+
+    if (['script','style','meta','link','head'].includes(tag)) return '';
+
+    // Images
+    if (tag === 'img') {
+      const src = el.getAttribute('src') || '';
+      if (!src) return '';
+      const alt = (el.getAttribute('alt') || '').replace(/"/g, '&quot;');
+      return `<img class="doc-img" src="${src.replace(/"/g, '&quot;')}" alt="${alt}" loading="lazy"/>`;
+    }
+
+    // Links
+    if (tag === 'a') {
+      const href = el.getAttribute('href') || '#';
+      const inner = renderChildren(el);
+      if (href.startsWith('#')) return inner;
+      return `<a class="doc-link" href="${href.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">${inner}</a>`;
+    }
+
+    // Inline formatting
+    if (tag === 'b' || tag === 'strong') return `<strong>${renderChildren(el)}</strong>`;
+    if (tag === 'i' || tag === 'em')     return `<em>${renderChildren(el)}</em>`;
+    if (tag === 'u')                     return `<span class="doc-underline">${renderChildren(el)}</span>`;
+    if (tag === 's' || tag === 'strike') return `<s>${renderChildren(el)}</s>`;
+    if (tag === 'code')                  return `<code class="doc-code">${renderChildren(el)}</code>`;
+    if (tag === 'sup')                   return `<sup>${renderChildren(el)}</sup>`;
+    if (tag === 'sub')                   return `<sub>${renderChildren(el)}</sub>`;
+    if (tag === 'br')                    return '<br>';
+    if (tag === 'hr')                    return '<hr class="doc-hr"/>';
+
+    // Headings
+    if (tag === 'h1') return `<h1 class="doc-heading-1">${renderChildren(el)}</h1>`;
+    if (tag === 'h2') return `<h2 class="doc-heading-2">${renderChildren(el)}</h2>`;
+    if (tag === 'h3' || tag === 'h4') return `<h3 class="doc-heading-3">${renderChildren(el)}</h3>`;
+    if (tag === 'h5' || tag === 'h6') return `<p class="doc-para"><strong>${renderChildren(el)}</strong></p>`;
+
+    // Paragraphs
+    if (tag === 'p') {
+      const hasImg = !!el.querySelector('img');
+      if (!el.textContent.trim() && !hasImg) return '<div class="doc-spacer"></div>';
+      return `<p class="doc-para">${renderChildren(el)}</p>`;
+    }
+
+    // Lists
+    if (tag === 'ul') {
+      let o = '<ul class="doc-list">';
+      el.querySelectorAll(':scope > li').forEach(li => { o += `<li>${renderChildren(li)}</li>`; });
+      return o + '</ul>';
+    }
+    if (tag === 'ol') {
+      let o = '<ol class="doc-list numbered">';
+      el.querySelectorAll(':scope > li').forEach(li => { o += `<li>${renderChildren(li)}</li>`; });
+      return o + '</ol>';
+    }
+    if (tag === 'li') return `<li>${renderChildren(el)}</li>`;
+
+    // Tables — full rich content per cell (images, links, formatting)
+    if (tag === 'table') {
+      let o = '<div class="doc-table-wrap"><table class="doc-table">';
+      el.querySelectorAll('tr').forEach((row, ri) => {
+        o += '<tr>';
+        row.querySelectorAll(':scope > td, :scope > th').forEach((cell) => {
+          const isHdr = cell.tagName.toLowerCase() === 'th'
+            || (ri === 0 && cell.querySelector('b, strong'));
+          const cs = cell.getAttribute('colspan') > 1 ? ` colspan="${cell.getAttribute('colspan')}"` : '';
+          const rs = cell.getAttribute('rowspan') > 1 ? ` rowspan="${cell.getAttribute('rowspan')}"` : '';
+          const inner = renderChildren(cell);
+          o += isHdr ? `<th${cs}${rs}>${inner}</th>` : `<td${cs}${rs}>${inner}</td>`;
+        });
+        o += '</tr>';
+      });
+      return o + '</table></div>';
+    }
+
+    // Transparent wrappers — recurse
+    return renderChildren(el);
+  }
+
+  let html = '';
+  body.childNodes.forEach(child => { html += renderEl(child); });
+  // Collapse 3+ blank spacers
+  html = html.replace(/(<div class="doc-spacer"><\/div>){3,}/g,
+    '<div class="doc-spacer"></div><div class="doc-spacer"></div>');
+
+  $('readerTitle').textContent = srcDoc.title || 'Google Doc';
+  hide($('landing')); show($('readerArea'));
+  hide($('imageViewer')); show($('readerContent'));
+  $('readerInner').innerHTML = html || '<p class="doc-para">Document appears empty or could not be parsed.</p>';
+  $('aiSourceText').value = body.textContent.slice(0, 4000);
+  setupReadingProgress();
+  setupTextSelection();
+  updateFcCount();
+}
+
+// ── IMAGE VIEWER ──────────────────────────────────────────────────
+function openImageViewer() {
+  imgIdx = 0;
+  hide($('landing'));
+  show($('readerArea'));
+  show($('imageViewer'));
+  hide($('readerContent'));
+  $('readerTitle').textContent = `Images (${images.length})`;
+  showImage();
+  setupReadingProgress();
+}
+
+function showImage() {
+  $('imgDisplay').src = images[imgIdx];
+  $('imgCounter').textContent = `${imgIdx + 1} / ${images.length}`;
+  $('imgPrev').disabled = imgIdx === 0;
+  $('imgNext').disabled = imgIdx === images.length - 1;
+  $('imgDisplay').style.width = $('imgZoom').value + '%';
+}
+
+// ── READING PROGRESS ──────────────────────────────────────────────
+function setupReadingProgress() {
+  const rc = $('readerContent');
+  if (!rc) return;
+  const update = () => {
+    const pct = rc.scrollHeight <= rc.clientHeight ? 100
+      : Math.round((rc.scrollTop / (rc.scrollHeight - rc.clientHeight)) * 100);
+    $('readProgress').style.width = pct + '%';
+    $('progressPct').textContent = pct + '%';
+  };
+  rc.addEventListener('scroll', update);
+  update();
+}
+
+// ── TEXT SELECTION MENU ───────────────────────────────────────────
+function initSelectionMenu() {
+  document.addEventListener('mouseup', (e) => {
+    // Don't interfere with modals
+    if (e.target.closest('.modal-backdrop')) return;
+    setTimeout(() => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.toString().trim()) {
+        hide($('selectionMenu'));
+        return;
+      }
+      selectionRange = sel.getRangeAt(0).cloneRange();
+      const rect = sel.getRangeAt(0).getBoundingClientRect();
+      const menu = $('selectionMenu');
+      menu.style.top  = (window.scrollY + rect.bottom + 6) + 'px';
+      menu.style.left = (window.scrollX + rect.left) + 'px';
+      show(menu);
+    }, 10);
+  });
+
+  document.addEventListener('mousedown', (e) => {
+    if (!e.target.closest('#selectionMenu')) hide($('selectionMenu'));
+  });
+
+  $('selHighlight').addEventListener('click', () => {
+    applyHighlight();
+    hide($('selectionMenu'));
+  });
+  $('selFlashcard').addEventListener('click', () => {
+    openFcModalFromSelection();
+    hide($('selectionMenu'));
+  });
+  $('selNote').addEventListener('click', () => {
+    openNoteModalFromSelection();
+    hide($('selectionMenu'));
+  });
+  $('selCopy').addEventListener('click', () => {
+    const sel = window.getSelection();
+    if (sel) navigator.clipboard.writeText(sel.toString()).catch(() => {});
+    hide($('selectionMenu'));
+  });
+}
+
+function setupTextSelection() {
+  // Re-use the global mouseup listener
+}
+
+function applyHighlight() {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed) return;
+  if (currentHlColor === 'erase') {
+    // Erase: unwrap any ff-hl marks
+    const range = sel.getRangeAt(0);
+    const marks = $('readerInner').querySelectorAll('.ff-hl');
+    marks.forEach(m => {
+      if (range.intersectsNode(m)) {
+        const parent = m.parentNode;
+        while (m.firstChild) parent.insertBefore(m.firstChild, m);
+        m.remove();
+      }
+    });
+  } else {
+    try {
+      const range = sel.getRangeAt(0);
+      const mark = document.createElement('mark');
+      mark.className = 'ff-hl';
+      mark.style.background = currentHlColor;
+      range.surroundContents(mark);
+    } catch (_) {
+      // If selection spans elements, fallback: just color the selection via CSS class trick
+    }
+  }
+  sel.removeAllRanges();
+}
+
+// ── FLASHCARD PANEL ───────────────────────────────────────────────
+function initFlashcardPanel() {
+  // Tabs
+  document.querySelectorAll('.fc-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.fc-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.fc-tab-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      activeTab = tab.dataset.fctab;
+      $('fctab-' + activeTab).classList.add('active');
+    });
+  });
+
+  // Study mode
+  $('studyModeBtn').addEventListener('click', startStudyMode);
+  $('clearCardsBtn').addEventListener('click', () => {
+    if (flashcards.length === 0) return;
+    if (confirm('Clear all flashcards?')) { flashcards = []; saveCards(); renderCardList(); updateFcCount(); }
+  });
+
+  // Study mode controls
+  $('smFlip').addEventListener('click', flipStudyCard);
+  $('smCard').addEventListener('click', flipStudyCard);
+  $('smRight').addEventListener('click', () => { studyCorrect++; nextStudyCard(); });
+  $('smWrong').addEventListener('click', () => { studyWrong++; nextStudyCard(); });
+  $('smExit').addEventListener('click', exitStudyMode);
+
+  // Keyboard shortcuts for study mode
+  document.addEventListener('keydown', (e) => {
+    const sv = $('studyModeView');
+    if (!sv || sv.style.display === 'none') return;
+    if (e.key === ' ') { e.preventDefault(); flipStudyCard(); }
+    if (e.key === 'ArrowRight') { studyCorrect++; nextStudyCard(); }
+    if (e.key === 'ArrowLeft') { studyWrong++; nextStudyCard(); }
+  });
+
+  // Rule-based Auto-Generate (no AI)
+  $('btnAiGenerate').addEventListener('click', generateFlashcardsFromRules);
+
+  // "Add Selected" cards button
+  $('btnAddAllCards').addEventListener('click', addAllPreviewCards);
+
+  // Manual add
+  $('btnManualAdd').addEventListener('click', () => {
+    const front = $('manualFront').value.trim();
+    const back  = $('manualBack').value.trim();
+    if (!front || !back) { showToast('⚠️ Please fill in both sides'); return; }
+    addCard({ front, back, source: 'manual' });
+    $('manualFront').value = '';
+    $('manualBack').value = '';
+    showToast('✅ Card added!');
+  });
+
+  $('btnBulkAdd').addEventListener('click', () => {
+    const lines = $('bulkInput').value.split('\n').filter(l => l.includes('|'));
+    let count = 0;
+    lines.forEach(line => {
+      const [front, ...rest] = line.split('|');
+      const back = rest.join('|').trim();
+      if (front.trim() && back) { addCard({ front: front.trim(), back, source: 'manual' }); count++; }
+    });
+    if (count) { $('bulkInput').value = ''; showToast(`✅ ${count} cards imported!`); }
+    else showToast('⚠️ No valid lines found. Use: Question | Answer');
+  });
+}
+
+// ── RULE-BASED FLASHCARD GENERATOR (NO AI) ───────────────────────
+// Detects multiple document formats automatically — no internet required
+function generateFlashcardsFromRules() {
+  const text = $('aiSourceText').value.trim();
+  if (!text) { showToast('⚠️ Paste or load text first, then switch to Auto-Generate'); return; }
+
+  const maxCards = parseInt($('aiCardCount').value) || 10;
+  const mode     = $('aiDifficulty').value;
+
+  $('btnAiGenerate').disabled = true;
+  $('aiGenBtnText').textContent = 'Scanning…';
+  $('aiSpinner').style.display = 'block';
+
+  setTimeout(() => {
+    const cards = extractCards(text, mode, maxCards);
+
+    $('btnAiGenerate').disabled = false;
+    $('aiGenBtnText').textContent = '⚡ Generate Flashcards';
+    $('aiSpinner').style.display = 'none';
+
+    if (cards.length === 0) {
+      $('aiGenStatus').textContent = '⚠️ Could not extract cards. Try switching mode to "All Patterns", or paste more text (at least 2-3 sentences/lines).';
+      show($('aiGenStatus'));
+      hide($('aiPreview'));
+      return;
+    }
+
+    hide($('aiGenStatus'));
+    renderPreview(cards);
+    show($('aiPreview'));
+  }, 80);
+}
+
+function extractCards(text, mode, max) {
+  const cards = [];
+  const seen  = new Set();
+
+  const push = (front, back, type) => {
+    front = front.replace(/\s+/g, ' ').trim();
+    back  = back.replace(/\s+/g, ' ').trim();
+    if (!front || !back || front.length < 4 || back.length < 3) return;
+    if (front === back) return;
+    const key = front.toLowerCase().replace(/\W/g, '').slice(0, 60);
+    if (seen.has(key)) return;
+    seen.add(key);
+    cards.push({ front, back, source: type || 'auto' });
+  };
+
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  const trimmedLines = lines.map(l => l.trim());
+
+  // ══ FORMAT 1: Numbered Q&A  "1. Question\n-Answer" ═══════════════
+  {
+    let i = 0;
+    while (i < lines.length) {
+      const line = trimmedLines[i];
+      const qm = line.match(/^(\d+)[.)]\s*(.+)$/);
+      if (qm) {
+        let question = qm[2];
+        let j = i + 1;
+        while (j < lines.length && trimmedLines[j] &&
+               !trimmedLines[j].match(/^[-*•]/) &&
+               !trimmedLines[j].match(/^\d+[.)]/)) {
+          question += ' ' + trimmedLines[j]; j++;
+        }
+        let ansLines = [];
+        while (j < lines.length && trimmedLines[j].match(/^[-*•]\s*(.+)$/)) {
+          ansLines.push(trimmedLines[j].replace(/^[-*•]\s*/, '')); j++;
+        }
+        if (ansLines.length > 0) {
+          push(question.trim(), ansLines.join('; '), 'numbered-qa');
+          i = j; continue;
+        }
+      }
+      i++;
+    }
+  }
+
+  // ══ FORMAT 2: "Term: Definition" on same line ════════════════════
+  if (mode === 'definitions' || mode === 'all') {
+    trimmedLines.forEach(line => {
+      // "Subject: long explanation"
+      const m = line.match(/^([A-Za-z][A-Za-z0-9 .,'-]{1,40}):\s+(.{10,})$/);
+      if (m) push(`What is ${m[1].trim()}?`, m[2].trim(), 'definition');
+    });
+
+    // "Term — Definition" (em/en dash)
+    trimmedLines.forEach(line => {
+      const m = line.match(/^(.{3,50})\s*[—–-]{1,2}\s+(.{10,})$/);
+      if (m && !m[1].match(/^\d/)) push(`What is ${m[1].trim()}?`, m[2].trim(), 'definition');
+    });
+
+    // Two-line glossary: short word/phrase alone → next non-blank is definition
+    for (let i = 0; i < trimmedLines.length - 1; i++) {
+      const cur  = trimmedLines[i];
+      const next = findNextNonEmpty(trimmedLines, i + 1);
+      if (!cur || !next) continue;
+      if (cur.length < 50 && cur.length > 2 && !cur.endsWith('.') &&
+          !cur.endsWith(',') && !cur.match(/^\d/) &&
+          next.length > 20 && next.length < 300) {
+        push(`What is ${cur}?`, next, 'glossary');
+      }
+    }
+  }
+
+  // ══ FORMAT 3: Q: / A: explicit blocks ════════════════════════════
+  if (mode === 'questions' || mode === 'all') {
+    const qaRe = /Q[:.]\s*(.+?)\s*\nA[:.]\s*(.+)/gi;
+    let m;
+    while ((m = qaRe.exec(text)) !== null) {
+      push(m[1].trim(), m[2].trim(), 'qa-block');
+    }
+    // Lines ending in "?" → next non-blank = answer
+    for (let i = 0; i < trimmedLines.length - 1; i++) {
+      const cur  = trimmedLines[i];
+      const next = findNextNonEmpty(trimmedLines, i + 1);
+      if (cur.endsWith('?') && next && next.length > 3 && !next.endsWith('?')) {
+        push(cur, next, 'question');
+      }
+    }
+  }
+
+  // ══ FORMAT 4: Bullet / numbered facts under a heading ════════════
+  if (mode === 'bullets' || mode === 'all') {
+    let heading = null;
+    trimmedLines.forEach(line => {
+      if (!line) return;
+      if (/^#{1,3}\s/.test(line))  { heading = line.replace(/^#+\s+/, ''); return; }
+      if (line === line.toUpperCase() && line.length > 3 && line.length < 80 && /[A-Z]/.test(line)) {
+        heading = line; return;
+      }
+      const bm = line.match(/^[-•*+]\s+(.{8,})$/);
+      if (bm) {
+        const fact  = bm[1].trim();
+        const label = heading ? `[${heading}] ` : '';
+        push(`${label}${fact.split(' ').slice(0, 7).join(' ')}…`, fact, 'bullet');
+      }
+    });
+  }
+
+  // ══ FORMAT 5 (UNIVERSAL FALLBACK): Prose sentence extraction ═════
+  // Works on ANY text — articles, Google Scholar abstracts, notes.
+  // If we still have fewer than max/2 cards, mine sentences for facts.
+  if (cards.length < Math.ceil(max / 2)) {
+    // Split text into sentences
+    const sentences = text
+      .replace(/\r\n/g, '\n')
+      .replace(/\n{2,}/g, ' ')
+      .split(/(?<=[.!?])\s+/)
+      .map(s => s.trim())
+      .filter(s => s.length > 30 && s.length < 300);
+
+    // Strategy A: "X is/are/was/were Y" → "What is X?" / Y
+    const isRe = /^(.{4,60})\s+(?:is|are|was|were|refers? to|means?|defined? as|known as)\s+(.{10,})\.?$/i;
+    for (const sent of sentences) {
+      const m = sent.match(isRe);
+      if (m) {
+        push(`What ${m[1].trim().match(/^[A-Z]/) ? 'is' : 'is'} ${m[1].trim()}?`,
+             sent, 'prose-is');
+      }
+    }
+
+    // Strategy B: sentences with strong signal words → cloze-style
+    const signalRe = /\b(invented|discovered|developed|introduced|proposed|created|founded|established|called|named|defined|classified|used to|purpose of|function of|responsible for|causes?|results? in|leads? to)\b/i;
+    for (const sent of sentences) {
+      if (signalRe.test(sent)) {
+        // Find the key noun phrase before the signal word
+        const sigMatch = sent.match(/^(.{10,80}?)\s+(?:invented|discovered|developed|introduced|proposed|created|founded|established)/i);
+        if (sigMatch) {
+          push(`Who/what ${sigMatch[0].split(/\s+/).slice(-2).join(' ')}?`, sent, 'prose-signal');
+        } else {
+          // Generic: use first 8 words as the question stem
+          const words = sent.split(/\s+/);
+          const stem  = words.slice(0, 8).join(' ') + '…';
+          push(stem, sent, 'prose-signal');
+        }
+      }
+    }
+
+    // Strategy C: parenthetical definitions — "X (also Y, means Z)"
+    const parenRe = /([A-Z][^(]{3,40})\s*\(([^)]{10,120})\)/g;
+    let pm;
+    while ((pm = parenRe.exec(text)) !== null) {
+      push(`What is ${pm[1].trim()}?`, pm[2].trim(), 'parenthetical');
+    }
+
+    // Strategy D: numbered/lettered statements without dash answers
+    // e.g. academic docs that just list "1. Fact sentence."
+    for (let i = 0; i < trimmedLines.length; i++) {
+      const line = trimmedLines[i];
+      const nm = line.match(/^[1-9]\d*[.)]\s+(.{20,200})$/);
+      if (nm && !line.match(/^[-*•]/)) {
+        const fact = nm[1].trim();
+        // Already captured by Format 1 if it had an answer line — skip dupes
+        const key = fact.toLowerCase().replace(/\W/g, '').slice(0, 60);
+        if (!seen.has(key)) {
+          push(fact.split(/\s+/).slice(0, 8).join(' ') + '…', fact, 'numbered-fact');
+        }
+      }
+    }
+  }
+
+  // Dedupe and return
+  return cards.slice(0, max);
+}
+
+function findNextNonEmpty(lines, startIdx) {
+  for (let i = startIdx; i < lines.length; i++) {
+    const t = lines[i].trim();
+    if (t) return t;
+  }
+  return null;
+}
+
+// ── PREVIEW with checkboxes for bulk-select ───────────────────────
+function renderPreview(cards) {
+  const list = $('aiPreviewList');
+  list.innerHTML = '';
+  list._pendingCards = cards;
+
+  // Header counts
+  $('aiPreviewCount').textContent = `${cards.length} cards found`;
+
+  // Select-all / deselect-all header row
+  const headerRow = document.createElement('div');
+  headerRow.className = 'apc-select-header';
+  headerRow.innerHTML = `
+    <label class="apc-select-all-label">
+      <input type="checkbox" id="apcSelectAll" checked/>
+      <span>Select all ${cards.length}</span>
+    </label>
+    <span class="apc-selected-count" id="apcSelectedCount">${cards.length} selected</span>
+  `;
+  list.appendChild(headerRow);
+
+  const updateSelectedCount = () => {
+    const checked = list.querySelectorAll('.apc-checkbox:checked').length;
+    $('apcSelectedCount').textContent = `${checked} selected`;
+    // Update "Add Selected" button label
+    const addSelBtn = $('btnAddSelectedCards');
+    if (addSelBtn) addSelBtn.textContent = `+ Add ${checked} to Deck`;
+  };
+
+  $('apcSelectAll').addEventListener('change', e => {
+    list.querySelectorAll('.apc-checkbox').forEach(cb => cb.checked = e.target.checked);
+    updateSelectedCount();
+  });
+
+  cards.forEach((card, idx) => {
+    const div = document.createElement('div');
+    div.className = 'ai-preview-card';
+    div.innerHTML = `
+      <label class="apc-check-wrap">
+        <input type="checkbox" class="apc-checkbox" data-idx="${idx}" checked/>
+      </label>
+      <div class="apc-content">
+        <div class="apc-front">${escHtml(card.front)}</div>
+        <div class="apc-back">${escHtml(card.back)}</div>
+      </div>
+    `;
+    div.querySelector('.apc-checkbox').addEventListener('change', () => {
+      updateSelectedCount();
+      // Sync select-all state
+      const all = list.querySelectorAll('.apc-checkbox');
+      const checked = list.querySelectorAll('.apc-checkbox:checked');
+      $('apcSelectAll').indeterminate = checked.length > 0 && checked.length < all.length;
+      $('apcSelectAll').checked = checked.length === all.length;
+    });
+    list.appendChild(div);
+  });
+
+  updateSelectedCount();
+}
+
+function addAllPreviewCards() {
+  const list = $('aiPreviewList');
+  if (!list._pendingCards) return;
+  const checkboxes = list.querySelectorAll('.apc-checkbox:checked');
+  let count = 0;
+  checkboxes.forEach(cb => {
+    const card = list._pendingCards[parseInt(cb.dataset.idx)];
+    if (!card) return;
+    const key = card.front.toLowerCase().replace(/\W/g, '').slice(0, 50);
+    const exists = flashcards.some(f => f.front.toLowerCase().replace(/\W/g, '').slice(0, 50) === key);
+    if (!exists) { addCard(card); count++; }
+  });
+  showToast(count > 0 ? `✅ ${count} card${count !== 1 ? 's' : ''} added!` : '⚠️ Already in deck');
+  // Dim added rows
+  checkboxes.forEach(cb => {
+    cb.closest('.ai-preview-card').style.opacity = '0.4';
+    cb.disabled = true;
+  });
+  // Update count label
+  const remaining = list.querySelectorAll('.apc-checkbox:not(:disabled):checked').length;
+  $('btnAddAllCards').textContent = `+ Add Selected`;
+}
+
+// ── CARD MANAGEMENT ───────────────────────────────────────────────
+function addCard(card) {
+  card.id = Date.now() + Math.random();
+  flashcards.push(card);
+  saveCards();
+  renderCardList();
+  updateFcCount();
+}
+
+function saveCards() {
+  try{localStorage.setItem('ff_cards',JSON.stringify(flashcards));}catch(_){}
+}
+
+function loadSavedCards() {
+  try{const d=localStorage.getItem('ff_cards');if(d){flashcards=JSON.parse(d);renderCardList();updateFcCount();}}catch(_){}
+}
+
+function renderCardList() {
+  const list = $('fcList');
+  const empty = $('fcEmpty');
+
+  if (flashcards.length === 0) {
+    show(empty); list.innerHTML = ''; return;
+  }
+  hide(empty);
+  list.innerHTML = '';
+  flashcards.forEach((card, idx) => {
+    const div = document.createElement('div');
+    div.className = 'fc-card';
+    div.innerHTML = `
+      <div class="fc-card-front">${escHtml(card.front)}</div>
+      <div class="fc-card-back">${escHtml(card.back)}</div>
+      <div class="fc-card-meta">
+        <span class="fc-tag">${card.source || 'manual'}</span>
+        ${card.correct ? `<span class="fc-tag fc-tag--acc">✓ ${card.correct}×</span>` : ''}
+      </div>
+      <button class="fc-del" data-idx="${idx}" title="Delete card">✕</button>
+    `;
+    div.querySelector('.fc-del').addEventListener('click', e => {
+      flashcards.splice(parseInt(e.currentTarget.dataset.idx), 1);
+      saveCards();
+      renderCardList();
+      updateFcCount();
+    });
+    list.appendChild(div);
+  });
+}
+
+function updateFcCount() {
+  $('fcCount').textContent = flashcards.length;
+}
+
+// ── STUDY MODE ────────────────────────────────────────────────────
+function startStudyMode() {
+  if (flashcards.length === 0) { showToast('⚠️ No cards to study!'); return; }
+  studyIdx     = 0;
+  studyFlipped = false;
+  studyCorrect = 0;
+  studyWrong   = 0;
+  hide($('cardListView'));
+  show($('studyModeView'));
+  renderStudyCard();
+}
+
+function renderStudyCard() {
+  if (studyIdx >= flashcards.length) { endStudyMode(); return; }
+  const card = flashcards[studyIdx];
+  $('smProgress').textContent = `Card ${studyIdx + 1} of ${flashcards.length}`;
+  $('smFront').textContent    = card.front;
+  $('smBack').textContent     = card.back;
+  $('smBack').style.display   = 'none';
+  $('smFront').style.display  = 'block';
+  $('smFlip').style.display   = 'block';
+  $('smRate').style.display   = 'none';
+  studyFlipped = false;
+  $('smCard').style.borderColor = '';
+}
+
+function flipStudyCard() {
+  if (studyFlipped) return;
+  studyFlipped = true;
+  $('smBack').style.display  = 'block';
+  $('smFlip').style.display  = 'none';
+  $('smRate').style.display  = 'flex';
+}
+
+function nextStudyCard() {
+  // Update accuracy on card
+  if (!flashcards[studyIdx]) return;
+  flashcards[studyIdx].correct = (flashcards[studyIdx].correct || 0) + (studyFlipped ? 1 : 0);
+  studyIdx++;
+  renderStudyCard();
+}
+
+function endStudyMode() {
+  $('smProgress').textContent = `Done! ✓ ${studyCorrect} correct, ✗ ${studyWrong} to review`;
+  $('smCard').innerHTML = `<div class="sm-face">🎉 Session complete!<br><small style="font-size:13px;color:var(--t2);margin-top:8px;display:block">Correct: ${studyCorrect} · Again: ${studyWrong}</small></div>`;
+  $('smFlip').style.display = 'none';
+  $('smRate').style.display = 'none';
+  saveCards();
+}
+
+function exitStudyMode() {
+  hide($('studyModeView'));
+  show($('cardListView'));
+  renderCardList();
+}
+
+// ── MODALS ────────────────────────────────────────────────────────
+function initModals() {
+  // Flashcard modal
+  $('fcCancel').addEventListener('click', () => hide($('fcModal')));
+  $('fcSave').addEventListener('click', () => {
+    const front = $('fcFront').value.trim();
+    const back  = $('fcBack').value.trim();
+    if (!front || !back) { showToast('⚠️ Fill in both sides'); return; }
+    addCard({ front, back, source: 'selection' });
+    hide($('fcModal'));
+    showToast('✅ Flashcard saved!');
+  });
+
+  // Note modal
+  $('noteCancel').addEventListener('click', () => hide($('noteModal')));
+  $('noteSave').addEventListener('click', () => {
+    const noteText = $('noteText').value.trim();
+    const selText  = $('noteSelText').textContent;
+    if (!noteText) return;
+    const note = { text: noteText, selection: selText !== '(no selection)' ? selText : '', ts: Date.now() };
+    notes.push(note);
+    insertNoteMarker(note);
+    showToast('📝 Note saved!');
+    hide($('noteModal'));
+  });
+
+  // Close modals on backdrop click
+  [$('fcModal'), $('noteModal')].forEach(modal => {
+    if (modal) modal.addEventListener('click', e => { if (e.target === modal) hide(modal); });
+  });
+}
+
+function openFcModalFromSelection() {
+  const sel = window.getSelection();
+  const txt = sel ? sel.toString().trim() : '';
+  $('fcSelText').textContent = txt || '(no selection)';
+  $('fcFront').value = '';
+  $('fcBack').value  = txt;
+  show($('fcModal'));
+  $('fcFront').focus();
+}
+
+function openNoteModalFromSelection() {
+  const sel = window.getSelection();
+  const txt = sel ? sel.toString().trim() : '';
+  // Snapshot the range RIGHT NOW before any clicks clear it
+  if (sel && !sel.isCollapsed) {
+    try { selectionRange = sel.getRangeAt(0).cloneRange(); } catch(_) {}
+  }
+  $('noteSelText').textContent = txt || '(no selection)';
+  $('noteText').value = '';
+  show($('noteModal'));
+  $('noteText').focus();
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  let toast = document.querySelector('.ff-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.className = 'ff-toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.style.opacity = '1';
+  toast.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(-50%) translateY(6px)';
+  }, 2800);
+}
+
+// ── NOTE MARKERS ─────────────────────────────────────────────────
+// Inserts a visible note icon into the reader at the point where
+// the user had text selected. Clicking it shows the note popup.
+function insertNoteMarker(note) {
+  // selectionRange is snapshotted in openNoteModalFromSelection
+  // before any clicks clear the live selection
+  if (!selectionRange) {
+    showToast('📝 Note saved (select text first to pin it inline)');
+    return;
+  }
+  try {
+    const range = selectionRange.cloneRange();
+    // Insert the icon RIGHT AFTER the selected text (collapse to end)
+    range.collapse(false);
+    const marker = createNoteMarkerEl(note);
+    range.insertNode(marker);
+    marker.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch (err) {
+    showToast('📝 Note saved');
+  }
+}
+
+function createNoteMarkerEl(note) {
+  const wrap = document.createElement('span');
+  wrap.className = 'doc-note-marker';
+  wrap.setAttribute('data-note', note.text);
+  wrap.setAttribute('tabindex', '0');
+  wrap.setAttribute('role', 'button');
+  wrap.setAttribute('aria-label', 'Note: ' + note.text);
+  wrap.innerHTML = `
+    <svg class="doc-note-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="3" width="18" height="18" rx="3" fill="#fef9c3" stroke="#eab308" stroke-width="1.8"/>
+      <line x1="7" y1="8" x2="17" y2="8" stroke="#854d0e" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="7" y1="12" x2="17" y2="12" stroke="#854d0e" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="7" y1="16" x2="13" y2="16" stroke="#854d0e" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  `;
+
+  // Popup on click/focus
+  const showPopup = (e) => {
+    e.stopPropagation();
+    // Remove any existing popups first
+    document.querySelectorAll('.doc-note-popup').forEach(p => p.remove());
+
+    const popup = document.createElement('div');
+    popup.className = 'doc-note-popup';
+    popup.innerHTML = `
+      <div class="dnp-header">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="3" fill="#fef9c3" stroke="#eab308" stroke-width="2"/>
+          <line x1="7" y1="8" x2="17" y2="8" stroke="#854d0e" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="7" y1="12" x2="17" y2="12" stroke="#854d0e" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="7" y1="16" x2="13" y2="16" stroke="#854d0e" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>Note</span>
+        <button class="dnp-close" aria-label="Close">✕</button>
+      </div>
+      ${note.selection ? `<div class="dnp-selection">"${escHtml(note.selection.slice(0, 120))}${note.selection.length > 120 ? '…' : ''}"</div>` : ''}
+      <div class="dnp-body">${escHtml(note.text)}</div>
+    `;
+    popup.querySelector('.dnp-close').addEventListener('click', (ev) => { ev.stopPropagation(); popup.remove(); });
+    wrap.appendChild(popup);
+
+    // Auto-dismiss on outside click
+    setTimeout(() => {
+      document.addEventListener('click', function dismiss(ev) {
+        if (!popup.contains(ev.target) && ev.target !== wrap) { popup.remove(); document.removeEventListener('click', dismiss); }
+      });
+    }, 10);
+  };
+
+  wrap.addEventListener('click', showPopup);
+  wrap.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') showPopup(e); });
+  return wrap;
+}
+
+
+// ── READING RULER (Study Room) ────────────────────────────────────
+function initRulerBtn() {
+  const btn = document.getElementById('rulerBtn');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    rulerActive = !rulerActive;
+    btn.classList.toggle('a11y-action-btn--active', rulerActive);
+    btn.textContent = rulerActive ? '📏 Ruler ON' : '📏 Ruler';
+    if (rulerActive) enableStudyRuler();
+    else disableStudyRuler();
+  });
+}
+
+function enableStudyRuler() {
+  let ruler = document.getElementById('study-ruler');
+  if (!ruler) {
+    ruler = document.createElement('div');
+    ruler.id = 'study-ruler';
+    document.documentElement.appendChild(ruler);
+  }
+  ruler.style.cssText = [
+    'position:fixed','top:0','left:0','width:100vw','height:36px',
+    'pointer-events:none','z-index:2147483647',
+    'background:rgba(255,200,0,0.22)',
+    'border-top:2px solid rgba(255,170,0,0.55)',
+    'border-bottom:2px solid rgba(255,170,0,0.55)',
+    'display:block','transition:top 0.04s linear',
+    'transform:translateZ(0)','will-change:top',
+    'margin:0','padding:0','border-radius:0','box-sizing:border-box',
+  ].join(';');
+  document.addEventListener('mousemove', onStudyRulerMove, { passive: true });
+}
+
+function disableStudyRuler() {
+  const ruler = document.getElementById('study-ruler');
+  if (ruler) ruler.style.display = 'none';
+  document.removeEventListener('mousemove', onStudyRulerMove);
+}
+
+function onStudyRulerMove(e) {
+  const ruler = document.getElementById('study-ruler');
+  if (!ruler) return;
+  ruler.style.top = (e.clientY - 18) + 'px';
+}
+
+// ── DIM / FOCUS MODE (Study Room) ─────────────────────────────────
+function initDimBtn() {
+  const btn = document.getElementById('dimBtn');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    dimActive = !dimActive;
+    btn.classList.toggle('a11y-action-btn--active', dimActive);
+    btn.textContent = dimActive ? '🌗 Dim ON' : '🌗 Dim';
+    if (dimActive) enableStudyDim();
+    else disableStudyDim();
+  });
+}
+
+function enableStudyDim() {
+  // Inject focus styles that dim everything except the hovered paragraph
+  let s = document.getElementById('study-dim-style');
+  if (!s) {
+    s = document.createElement('style');
+    s.id = 'study-dim-style';
+    document.head.appendChild(s);
+  }
+  s.textContent = `
+    .gdocs-inner.dim-active > *  { opacity: 0.18; transition: opacity 0.25s ease; }
+    .gdocs-inner.dim-active > *:hover { opacity: 1 !important; }
+    .gdocs-inner.dim-active > p:hover,
+    .gdocs-inner.dim-active > h1:hover,
+    .gdocs-inner.dim-active > h2:hover,
+    .gdocs-inner.dim-active > h3:hover,
+    .gdocs-inner.dim-active > li:hover,
+    .gdocs-inner.dim-active > div:hover { opacity: 1 !important; }
+  `;
+  const inner = document.getElementById('readerInner');
+  if (inner) inner.classList.add('dim-active');
+}
+
+function disableStudyDim() {
+  const s = document.getElementById('study-dim-style');
+  if (s) s.remove();
+  const inner = document.getElementById('readerInner');
+  if (inner) inner.classList.remove('dim-active');
+}
+
+</script>
+</body>
+</html>
